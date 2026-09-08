@@ -1,0 +1,172 @@
+keys,es,en
+instruction.select,Selecciona la criatura %s.,Select the %s creature.
+instruction.dont_select,No selecciones la criatura %s.,Do not select the %s creature.
+instruction_double.select,Selecciona la criatura %s y %s.,Select the %s and %s creature.
+instruction_triple.select,"Selecciona la criatura %s, %s y %s.","Select the %s, %s and %s creature."
+
+color.red,roja,red
+color.blue,azul,blue
+color.green,verde,green
+color.yellow,amarilla,yellow
+color.purple,morada,purple
+color.orange,naranja,orange
+color.pink,rosa,pink
+color.brown,café,brown
+color.white,blanca,white
+
+emotion.neutral,neutral,neutral
+emotion.happy,feliz,happy
+emotion.sad,triste,sad
+emotion.angry,enojada,angry
+emotion.surprised,sorprendida,surprised
+emotion.mocking,burlona,mocking
+
+size.small,pequeña,small
+size.medium,mediana,medium
+size.large,grande,large
+
+shape.buddy,Buddy,Buddy
+shape.square,cuadrada,square
+shape.circle,circular,circular
+shape.octagon,octagonal,octagonal
+shape.trapezoid,trapezoidal,trapezoidal
+
+default.question,correcta, correct
+
+buttons.play, JUGAR, PLAY
+buttons.versus, EN LÍNEA, ONLINE
+buttons.settings, AJUSTES, SETTINGS
+buttons.stadistics, ESTADISTICAS, STADISTICS
+buttons.back,VOLVER ⬅️,BACK ⬅️
+
+settings.music,Música,Music
+settings.sound,Sonido,Sound
+settings.language,Idioma,Language
+
+stadistics.buddy,Buddy dice...,Buddy says...
+
+buddy.intro.1,Hola.,Hello.
+buddy.intro.2,Veamos cómo juegas.,Let's see how you play.
+buddy.intro.3,Estoy observando.,I'm watching.
+
+buddy.start.impulsive.1,Esta vez piénsalo un poco.,Think about it this time.
+buddy.start.impulsive.2,No corras tanto.,Don't rush so much.
+
+buddy.start.analytical.1,No hace falta pensarlo tanto.,You don't need to think about it so much.
+buddy.start.analytical.2,Confía un poco más.,Trust yourself a little more.
+
+buddy.hypothesis.impulsive.1,Creo que empiezo a entenderte.,I think I'm starting to understand you.
+buddy.hypothesis.impulsive.2,No pareces pensar demasiado.,You don't seem to think too much.
+buddy.hypothesis.impulsive.3,Hay algo impulsivo en ti.,There's something impulsive about you.
+
+buddy.hypothesis.analytical.1,Creo que analizas bastante.,I think you analyze things quite a bit.
+buddy.hypothesis.analytical.2,Empiezo a entender cómo juegas.,I'm starting to understand how you play.
+
+buddy.certainty.impulsive.1,Sí... ya estoy seguro.,Yes... I'm sure now.
+buddy.certainty.impulsive.2,Actúas antes de pensar.,You act before you think.
+buddy.certainty.impulsive.3,Ya no tengo dudas.,I have no more doubts.
+
+buddy.certainty.analytical.1,Ya lo entendí.,I understand now.
+buddy.certainty.analytical.2,Siempre analizas primero.,You always analyze first.
+buddy.certainty.analytical.3,Cada vez confirmo más mi teoría.,I'm becoming more certain of my theory.
+
+buddy.changed_mind.1,Creo que me equivoqué.,I think I was wrong.
+buddy.changed_mind.2,No esperaba eso.,I didn't expect that.
+buddy.changed_mind.3,Ahora ya no estoy tan seguro.,I'm not so sure anymore.
+
+buddy.round.fast.success.1,Eso fue rapidísimo.,That was incredibly fast.
+buddy.round.fast.success.2,Buen reflejo.,Good reflexes.
+buddy.round.fast.success.3,Ni siquiera dudaste.,You didn't even hesitate.
+
+buddy.round.fast.fail.1,Te precipitaste.,You rushed it.
+buddy.round.fast.fail.2,Eso fue impulsivo.,That was impulsive.
+buddy.round.fast.fail.3,No hacía falta correr.,There was no need to rush.
+
+buddy.round.slow.success.1,Pensarlo funcionó.,Thinking it through worked.
+buddy.round.slow.success.2,Buena decisión.,Good decision.
+buddy.round.slow.success.3,Valió la pena esperar.,It was worth waiting.
+
+buddy.round.slow.fail.1,Pensaste demasiado.,You thought too much.
+buddy.round.slow.fail.2,Tanto análisis...,All that analysis...
+buddy.round.slow.fail.3,No siempre funciona.,It doesn't always work.
+
+buddy.favorite.top_left.1,Siempre vuelves ahí.,You always go back there.
+buddy.favorite.top_left.2,Esa esquina te gusta.,You like that corner.
+
+buddy.favorite.top_right.1,Curiosa elección...,Interesting choice...
+buddy.favorite.top_right.2,Ya esperaba esa esquina.,I was expecting that corner.
+
+buddy.favorite.bottom_left.1,Siempre bajas primero.,You always go down first.
+buddy.favorite.bottom_left.2,Empiezo a conocer tus hábitos.,I'm starting to learn your habits.
+
+buddy.favorite.bottom_right.1,Esa esquina ya me la esperaba.,I was expecting that corner.
+buddy.favorite.bottom_right.2,No cambias mucho.,You don't change much.
+
+
+buddy.first_game,"Hola...
+¿Jugamos una partida?","Hello...
+Want to play a game?"
+
+buddy.early.1,"Tengo curiosidad.
+¿Qué elegirás hoy?","I'm curious.
+What will you choose today?"
+
+buddy.early.2,"Veamos qué tan
+rápido decides.","Let's see how
+quickly you decide."
+
+buddy.early.3,"Hoy aprenderé algo
+nuevo de ti.","I'll learn something
+new about you today."
+
+buddy.learning.1,"Empiezo a entender
+cómo piensas.","I'm starting to understand
+how you think."
+
+buddy.learning.2,"Cada partida me
+enseña algo más.","Every game
+teaches me something new."
+
+buddy.learning.3,"Creo que ya puedo
+predecirte un poco.","I think I can
+predict you a little now."
+
+buddy.familiar.1,"Después de tantas
+partidas aún me sorprendes.","After so many
+games, you still surprise me."
+
+buddy.familiar.2,"Ya eres un viejo
+conocido.","You're an old
+friend now."
+
+buddy.familiar.3,"Sigamos viendo si
+puedo descubrirte.","Let's keep seeing
+if I can figure you out."
+
+buddy.initial.screen,!Toca la pantalla!,Touch the screen!
+
+stats.best_score,🏆 Mejor puntuación: %d,🏆 Best score: %d
+stats.best_streak,🔥 Mejor racha: %d,🔥 Best streak: %d
+stats.games_played,🎮 Partidas jugadas: %d,🎮 Games played: %d
+
+buddy.summary.reaction.no_data,• Aún no sé qué tan rápido decides.,• I still don't know how quickly you decide.
+buddy.summary.reaction.very_fast,• Tomas decisiones muy rápido.,• You make decisions very quickly.
+buddy.summary.reaction.fast,• Sueles decidir con rapidez.,• You usually decide quickly.
+buddy.summary.reaction.thoughtful,• Prefieres pensar antes de actuar.,• You prefer to think before acting.
+
+buddy.summary.position.none,• No tienes una posición favorita evidente.,• You don't have an obvious favorite position.
+buddy.summary.position.top_left,• Tu mirada suele empezar arriba a la izquierda.,• Your eyes usually start at the top left.
+buddy.summary.position.top_right,• Tu atención va primero arriba a la derecha.,• Your attention goes to the top right first.
+buddy.summary.position.bottom_left,• Sueles empezar abajo a la izquierda.,• You usually start at the bottom left.
+buddy.summary.position.bottom_right,• Normalmente miras primero abajo a la derecha.,• You normally look at the bottom right first.
+
+buddy.summary.color.red,• Las criaturas rojas requieren más tiempo.,• Red creatures take you longer.
+buddy.summary.color.blue,• Las criaturas azules te hacen pensar un poco más.,• Blue creatures make you think a little longer.
+buddy.summary.color.green,• Las criaturas verdes son las que más dudas te generan.,• Green creatures make you hesitate the most.
+buddy.summary.color.yellow,• Las criaturas amarillas ralentizan tus decisiones.,• Yellow creatures slow down your decisions.
+buddy.summary.color.purple,• Las criaturas moradas parecen confundirte más.,• Purple creatures seem to confuse you more.
+buddy.summary.color.none,• Todavía no detecto un patrón con los colores.,• I don't detect a pattern with colors yet.
+
+buddy.summary.general.beginning,• Apenas estamos empezando a conocernos.,• We're just starting to get to know each other.
+buddy.summary.general.learning,• Empiezo a reconocer algunos patrones.,• I'm starting to recognize some patterns.
+buddy.summary.general.familiar,• Cada vez entiendo mejor cómo piensas.,• I'm understanding how you think better and better.

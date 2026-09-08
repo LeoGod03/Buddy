@@ -1,0 +1,112 @@
+[gd_scene load_steps=22 format=3 uid="uid://dqjmwwqxd3jkv"]
+
+[ext_resource type="Script" uid="uid://biw1r26h0ivlh" path="res://scripts/gameplay/option_creature.gd" id="1_gcyk7"]
+[ext_resource type="Texture2D" uid="uid://coi5rcwxwl6ae" path="res://assets/option_creatures/tile000.png" id="2_20yf1"]
+[ext_resource type="Texture2D" uid="uid://bov1x6mc35nli" path="res://assets/option_creatures/OPTION-CREATURE-BODY.png" id="2_w0vc1"]
+[ext_resource type="Texture2D" uid="uid://bejudra5yac4v" path="res://assets/option_creatures/tile001.png" id="3_gjeh1"]
+[ext_resource type="Texture2D" uid="uid://bqog4bgbj61he" path="res://assets/option_creatures/OPTION-CREATURE-ANGRY.png" id="3_thaxh"]
+[ext_resource type="Texture2D" uid="uid://c8esqqqpt7gkg" path="res://assets/option_creatures/OPTION-CREATURE-HAPPY.png" id="4_biwlx"]
+[ext_resource type="Texture2D" uid="uid://v51whyjthl7j" path="res://assets/option_creatures/tile002.png" id="4_mtdxw"]
+[ext_resource type="Texture2D" uid="uid://hk75m255dlhc" path="res://assets/option_creatures/OPTION-CREATURE-NEUTRAL.png" id="5_01p7n"]
+[ext_resource type="Texture2D" uid="uid://cxgmo3hb4prip" path="res://assets/option_creatures/OPTION-CREATURE-MOCKING.png" id="5_biwlx"]
+[ext_resource type="Texture2D" uid="uid://bjfhhyi6qu2tv" path="res://assets/option_creatures/tile003.png" id="5_fbvhu"]
+[ext_resource type="Texture2D" uid="uid://b6ihw3w5uftju" path="res://assets/option_creatures/OPTION-CREATURE-SURPRISED.png" id="6_qjlpv"]
+[ext_resource type="Texture2D" uid="uid://k1t582ok4nvd" path="res://assets/option_creatures/OPTION-CREATURE-SAD.png" id="6_thaxh"]
+[ext_resource type="Texture2D" uid="uid://bl4mnsyp40m2e" path="res://assets/option_creatures/tile004.png" id="6_vne1k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnqvd"]
+atlas = ExtResource("3_thaxh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1sup4"]
+atlas = ExtResource("4_biwlx")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjlpv"]
+atlas = ExtResource("5_biwlx")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20yf1"]
+atlas = ExtResource("5_01p7n")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_biwlx"]
+atlas = ExtResource("6_thaxh")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01p7n"]
+atlas = ExtResource("6_qjlpv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7qetf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnqvd")
+}],
+"loop": true,
+"name": &"angry",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1sup4")
+}],
+"loop": true,
+"name": &"happy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjlpv")
+}],
+"loop": true,
+"name": &"mocking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20yf1")
+}],
+"loop": true,
+"name": &"neutral",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_biwlx")
+}],
+"loop": true,
+"name": &"sad",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01p7n")
+}],
+"loop": true,
+"name": &"surprised",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hietr"]
+size = Vector2(30, 32)
+
+[node name="OptionCreature" type="Area2D"]
+script = ExtResource("1_gcyk7")
+buddy_texture = ExtResource("2_20yf1")
+square_texture = ExtResource("3_gjeh1")
+circle_texture = ExtResource("4_mtdxw")
+octagon_texture = ExtResource("5_fbvhu")
+trapezoid_texture = ExtResource("6_vne1k")
+
+[node name="Body" type="Sprite2D" parent="."]
+texture = ExtResource("2_w0vc1")
+
+[node name="Face" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 4)
+sprite_frames = SubResource("SpriteFrames_7qetf")
+animation = &"mocking"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hietr")

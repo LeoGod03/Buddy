@@ -1,0 +1,59 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjoejmew77nei"]
+
+[ext_resource type="PackedScene" uid="uid://dqjmwwqxd3jkv" path="res://scenes/option_creature.tscn" id="1_5u3ve"]
+[ext_resource type="Script" uid="uid://ddji2aqqw2fs6" path="res://scripts/gameplay/option_card.gd" id="1_d7apv"]
+
+[sub_resource type="Resource" id="Resource_d7apv"]
+metadata/__load_path__ = "res://resources/blue_small_hapy.tres"
+
+[node name="OptionCard" type="Control"]
+custom_minimum_size = Vector2(200, 160)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -540.0
+offset_bottom = -1130.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(100, 80)
+mouse_filter = 2
+script = ExtResource("1_d7apv")
+
+[node name="VisualRoot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CardPanel" type="PanelContainer" parent="VisualRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CreatureAnchor" type="Node2D" parent="VisualRoot"]
+position = Vector2(120, 100)
+
+[node name="OptionCreature" parent="VisualRoot/CreatureAnchor" instance=ExtResource("1_5u3ve")]
+unique_name_in_owner = true
+position = Vector2(-17, -21)
+scale = Vector2(4, 4)
+data = SubResource("Resource_d7apv")
+
+[node name="ClickButton" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+flat = true

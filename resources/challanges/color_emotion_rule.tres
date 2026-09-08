@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ColorEmotionRule" load_steps=2 format=3 uid="uid://b7n7masdkubc2"]
+
+[ext_resource type="Script" uid="uid://c7l2vw1uqhu5e" path="res://scripts/challange/color_emotion_rule.gd" id="1_waxri"]
+
+[resource]
+script = ExtResource("1_waxri")
+minimum_difficulty = 4
+metadata/_custom_type_script = "uid://c7l2vw1uqhu5e"

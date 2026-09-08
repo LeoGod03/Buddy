@@ -1,0 +1,220 @@
+[gd_scene load_steps=14 format=3 uid="uid://dd4vjktwpybv0"]
+
+[ext_resource type="Script" uid="uid://c2adqu24knm4a" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://bco4q6tr765lr" path="res://scenes/buddy.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://cxlna1pvph31i" path="res://scripts/game_manager.gd" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://dwx588t8oxa03" path="res://scripts/challenge_manager.gd" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://06rhqfx4p7av" path="res://scripts/challange/challange.gd" id="5_tefeu"]
+[ext_resource type="Resource" uid="uid://dxp8fr2fpre5t" path="res://resources/challanges/touch_red.tres" id="6_o6xl0"]
+[ext_resource type="Script" uid="uid://dr23crxrvl3mt" path="res://scripts/option_generator.gd" id="7_85g3d"]
+[ext_resource type="PackedScene" uid="uid://dqjmwwqxd3jkv" path="res://scenes/option_creature.tscn" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://dr2j6gvgnrivk" path="res://scripts/hud.gd" id="8_tipki"]
+[ext_resource type="Script" uid="uid://0w2vxi55q0s6" path="res://scripts/player_profile.gd" id="10_choun"]
+[ext_resource type="PackedScene" uid="uid://df08vi6fdrb58" path="res://scenes/buddy_dialogue.tscn" id="11_ya4ey"]
+[ext_resource type="Script" uid="uid://4xm2aarlb02y" path="res://scripts/Buddy/buddy_dialogue_database.gd" id="12_eb6dy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eb6dy"]
+bg_color = Color(0.10980392, 0.101960786, 0.16862746, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42352942, 0.30588236, 1, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+expand_margin_left = 12.0
+expand_margin_top = 10.0
+expand_margin_right = 12.0
+expand_margin_bottom = 10.0
+shadow_color = Color(0, 0, 0, 0.33333334)
+shadow_size = 8
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_0wfyh")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06666667, 0.06666667, 0.14901961, 1)
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("3_sugp2")
+
+[node name="ChallengeManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_jyhfs")
+challenges = Array[ExtResource("5_tefeu")]([ExtResource("6_o6xl0")])
+
+[node name="OptionGenerator" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("7_85g3d")
+
+[node name="Options" type="GridContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 112.0
+offset_top = 496.0
+offset_right = 596.0
+offset_bottom = 900.0
+mouse_filter = 2
+columns = 2
+
+[node name="Cell1" type="Control" parent="Options"]
+custom_minimum_size = Vector2(240, 200)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="OptionCreature" parent="Options/Cell1" instance=ExtResource("7_o6xl0")]
+position = Vector2(115, 107)
+scale = Vector2(3, 3)
+
+[node name="Cell2" type="Control" parent="Options"]
+custom_minimum_size = Vector2(240, 200)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="OptionCreature2" parent="Options/Cell2" instance=ExtResource("7_o6xl0")]
+position = Vector2(119, 107)
+scale = Vector2(3, 3)
+
+[node name="Cell3" type="Control" parent="Options"]
+custom_minimum_size = Vector2(240, 200)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="OptionCreature3" parent="Options/Cell3" instance=ExtResource("7_o6xl0")]
+position = Vector2(115, 103)
+scale = Vector2(3, 3)
+
+[node name="Cell4" type="Control" parent="Options"]
+custom_minimum_size = Vector2(240, 200)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="OptionCreature4" parent="Options/Cell4" instance=ExtResource("7_o6xl0")]
+position = Vector2(119, 103)
+scale = Vector2(3, 3)
+
+[node name="HUD" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 0
+script = ExtResource("8_tipki")
+
+[node name="InstructionLabel" type="Label" parent="HUD"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 96.0
+offset_top = 272.0
+offset_right = 596.0
+offset_bottom = 295.0
+grow_horizontal = 0
+text = "Toca el rojo"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="TimerLabel" type="Label" parent="HUD"]
+layout_mode = 0
+offset_left = 328.0
+offset_top = 368.0
+offset_right = 368.0
+offset_bottom = 391.0
+text = "5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="HUD"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 48.0
+offset_bottom = 39.0
+text = "0"
+horizontal_alignment = 1
+
+[node name="PlayerProfile" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("10_choun")
+
+[node name="BuddyDialogueDatabase" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("12_eb6dy")
+
+[node name="MainMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="MainLayout" type="VBoxContainer" parent="MainMargin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TopBar" type="HBoxContainer" parent="MainMargin/MainLayout"]
+layout_mode = 2
+
+[node name="ScorePanel" type="PanelContainer" parent="MainMargin/MainLayout/TopBar"]
+custom_minimum_size = Vector2(140, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_eb6dy")
+
+[node name="ScoreContent" type="HBoxContainer" parent="MainMargin/MainLayout/TopBar/ScorePanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ScoreIcon" type="TextureRect" parent="MainMargin/MainLayout/TopBar/ScorePanel/ScoreContent"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="ScoreLabel" type="Label" parent="MainMargin/MainLayout/TopBar/ScorePanel/ScoreContent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BuddySection" type="HBoxContainer" parent="MainMargin/MainLayout"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BuddyContainer" type="Control" parent="MainMargin/MainLayout/BuddySection"]
+custom_minimum_size = Vector2(180, 160)
+layout_mode = 2
+
+[node name="Buddy" parent="MainMargin/MainLayout/BuddySection/BuddyContainer" instance=ExtResource("1_o5qli")]
+unique_name_in_owner = true
+position = Vector2(89, 83)
+scale = Vector2(5, 5)
+
+[node name="BuddyDialogue" parent="MainMargin/MainLayout/BuddySection" instance=ExtResource("11_ya4ey")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3

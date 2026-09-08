@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ColorRule" load_steps=2 format=3 uid="uid://bdmo7hdt8u4f8"]
+
+[ext_resource type="Script" uid="uid://s33cdwhhiteq" path="res://scripts/challange/color_rule.gd" id="1_f3f2r"]
+
+[resource]
+script = ExtResource("1_f3f2r")
+metadata/_custom_type_script = "uid://s33cdwhhiteq"

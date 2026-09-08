@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Challenge" load_steps=2 format=3 uid="uid://dxp8fr2fpre5t"]
+
+[ext_resource type="Script" uid="uid://06rhqfx4p7av" path="res://scripts/challange/challange.gd" id="1_twxho"]
+
+[resource]
+script = ExtResource("1_twxho")
+instruction = "Toca el rojo"
+value = "red"
+metadata/_custom_type_script = "uid://06rhqfx4p7av"

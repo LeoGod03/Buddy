@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ColorEmotionSizeRule" load_steps=2 format=3 uid="uid://342po75wf4ao"]
+
+[ext_resource type="Script" uid="uid://b4quh44di432v" path="res://scripts/challange/color_emotion_size_rule.gd" id="1_hkjy6"]
+
+[resource]
+script = ExtResource("1_hkjy6")
+minimum_difficulty = 5
+metadata/_custom_type_script = "uid://b4quh44di432v"

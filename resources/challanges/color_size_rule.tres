@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ColorSizeRule" load_steps=2 format=3 uid="uid://blnjj2deesvn7"]
+
+[ext_resource type="Script" uid="uid://ch5ymw48ranfi" path="res://scripts/challange/color_size_rule.gd" id="1_vm3rn"]
+
+[resource]
+script = ExtResource("1_vm3rn")
+minimum_difficulty = 5
+metadata/_custom_type_script = "uid://ch5ymw48ranfi"

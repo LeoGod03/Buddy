@@ -1,0 +1,133 @@
+[gd_scene load_steps=4 format=3 uid="uid://344mudpy36xv"]
+
+[ext_resource type="Script" uid="uid://blpn75ne030ha" path="res://scripts/settings_menu.gd" id="1_05p07"]
+[ext_resource type="Texture2D" uid="uid://bi2w0f22fmrh3" path="res://assets/bandera.png" id="2_wswnh"]
+[ext_resource type="Texture2D" uid="uid://dm1v7pesvqnli" path="res://assets/estados-unidos.png" id="3_labj1"]
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_05p07")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.27450982, 0.11764706, 0.69803923, 0.23921569)
+
+[node name="MainMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="MainVbox" type="VBoxContainer" parent="MainMargin"]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="TitleLabel" type="Label" parent="MainMargin/MainVbox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "AJUSTES"
+horizontal_alignment = 1
+
+[node name="SpacerTop" type="Control" parent="MainMargin/MainVbox"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="MusicPanel" type="PanelContainer" parent="MainMargin/MainVbox"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="MusicHBox" type="HBoxContainer" parent="MainMargin/MainVbox/MusicPanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="MusicLabel" type="Label" parent="MainMargin/MainVbox/MusicPanel/MusicHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Música"
+vertical_alignment = 1
+
+[node name="MusicToggle" type="CheckButton" parent="MainMargin/MainVbox/MusicPanel/MusicHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+
+[node name="SoundPanel" type="PanelContainer" parent="MainMargin/MainVbox"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="SoundHBox" type="HBoxContainer" parent="MainMargin/MainVbox/SoundPanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="SoundLabel" type="Label" parent="MainMargin/MainVbox/SoundPanel/SoundHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Sonidos"
+
+[node name="SoundToggle" type="CheckButton" parent="MainMargin/MainVbox/SoundPanel/SoundHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+
+[node name="LanguagePanel" type="PanelContainer" parent="MainMargin/MainVbox"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="MusicHBox" type="HBoxContainer" parent="MainMargin/MainVbox/LanguagePanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="LanguageLabel" type="Label" parent="MainMargin/MainVbox/LanguagePanel/MusicHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Idioma"
+vertical_alignment = 1
+
+[node name="LanguageOption" type="OptionButton" parent="MainMargin/MainVbox/LanguagePanel/MusicHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+selected = 0
+item_count = 2
+popup/item_0/text = "es"
+popup/item_0/icon = ExtResource("2_wswnh")
+popup/item_0/id = 0
+popup/item_1/text = "en"
+popup/item_1/icon = ExtResource("3_labj1")
+popup/item_1/id = 1
+
+[node name="SpacerBottom" type="Control" parent="MainMargin/MainVbox"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="MainMargin/MainVbox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "← Volver"
+
+[connection signal="item_selected" from="MainMargin/MainVbox/LanguagePanel/MusicHBox/LanguageOption" to="." method="_on_music_toggle_item_selected"]

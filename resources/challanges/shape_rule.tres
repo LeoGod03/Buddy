@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ShapeRule" load_steps=2 format=3 uid="uid://cftgphljeqc83"]
+
+[ext_resource type="Script" uid="uid://b3bmhcxjp264a" path="res://scripts/challange/shape_rule.gd" id="1_yk4i0"]
+
+[resource]
+script = ExtResource("1_yk4i0")
+time_limit = 5.0
+metadata/_custom_type_script = "uid://b3bmhcxjp264a"

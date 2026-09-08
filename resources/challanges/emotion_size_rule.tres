@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EmotionSizeRule" load_steps=2 format=3 uid="uid://dtddnwav430ir"]
+
+[ext_resource type="Script" uid="uid://d0gc5meo2xbq0" path="res://scripts/challange/emotion_size_rule.gd" id="1_wiv6n"]
+
+[resource]
+script = ExtResource("1_wiv6n")
+minimum_difficulty = 3
+metadata/_custom_type_script = "uid://d0gc5meo2xbq0"

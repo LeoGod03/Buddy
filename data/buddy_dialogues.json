@@ -1,0 +1,103 @@
+{
+	"intro": [
+		"buddy.intro.1",
+		"buddy.intro.2",
+		"buddy.intro.3"
+	],
+
+	"start": {
+		"impulsive": [
+			"buddy.start.impulsive.1",
+			"buddy.start.impulsive.2"
+		],
+
+		"analytical": [
+			"buddy.start.analytical.1",
+			"buddy.start.analytical.2"
+		]
+	},
+
+	"hypothesis": {
+		"impulsive": [
+			"buddy.hypothesis.impulsive.1",
+			"buddy.hypothesis.impulsive.2",
+			"buddy.hypothesis.impulsive.3"
+		],
+
+		"analytical": [
+			"buddy.hypothesis.analytical.1",
+			"buddy.hypothesis.analytical.2"
+		]
+	},
+
+	"certainty": {
+		"impulsive": [
+			"buddy.certainty.impulsive.1",
+			"buddy.certainty.impulsive.2",
+			"buddy.certainty.impulsive.3"
+		],
+
+		"analytical": [
+			"buddy.certainty.analytical.1",
+			"buddy.certainty.analytical.2"
+		]
+	},
+
+	"changed_mind": [
+		"buddy.changed_mind.1",
+		"buddy.changed_mind.2",
+		"buddy.changed_mind.3"
+	],
+
+	"round": {
+		"fast": {
+			"success": [
+				"buddy.round.fast.success.1",
+				"buddy.round.fast.success.2",
+				"buddy.round.fast.success.3"
+			],
+
+			"fail": [
+				"buddy.round.fast.fail.1",
+				"buddy.round.fast.fail.2",
+				"buddy.round.fast.fail.3"
+			]
+		},
+
+		"slow": {
+			"success": [
+				"buddy.round.slow.success.1",
+				"buddy.round.slow.success.2",
+				"buddy.round.slow.success.3"
+			],
+
+			"fail": [
+				"buddy.round.slow.fail.1",
+				"buddy.round.slow.fail.2",
+				"buddy.round.slow.fail.3"
+			]
+		}
+	},
+
+	"favorite": {
+		"top_left": [
+			"buddy.favorite.top_left.1",
+			"buddy.favorite.top_left.2"
+		],
+
+		"top_right": [
+			"buddy.favorite.top_right.1",
+			"buddy.favorite.top_right.2"
+		],
+
+		"bottom_left": [
+			"buddy.favorite.bottom_left.1",
+			"buddy.favorite.bottom_left.2"
+		],
+
+		"bottom_right": [
+			"buddy.favorite.bottom_right.1",
+			"buddy.favorite.bottom_right.2"
+		]
+	}
+}

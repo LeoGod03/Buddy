@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://df08vi6fdrb58"]
+
+[ext_resource type="Script" uid="uid://oh3so8dirtr6" path="res://scripts/Buddy/buddy_dialogue.gd" id="1_533jb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_533jb"]
+bg_color = Color(0.10980392, 0.101960786, 0.16862746, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.41568628, 0.32941177, 1, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0, 0, 0, 0.33333334)
+shadow_size = 10
+
+[node name="BuddyDialogue" type="Control"]
+custom_minimum_size = Vector2(420, 80)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 120.0
+offset_top = 20.0
+offset_right = 540.0
+offset_bottom = 100.0
+script = ExtResource("1_533jb")
+
+[node name="DialoguePanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_533jb")
+
+[node name="DialogueMargin" type="MarginContainer" parent="DialoguePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="DialogueLabel" type="Label" parent="DialoguePanel/DialogueMargin"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Hola"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

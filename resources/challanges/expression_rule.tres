@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ExpressionRule" load_steps=2 format=3 uid="uid://ctu2q03d1xctu"]
+
+[ext_resource type="Script" uid="uid://bu8h6vkwdeuky" path="res://scripts/challange/expression_rule.gd" id="1_qm0rf"]
+
+[resource]
+script = ExtResource("1_qm0rf")
+metadata/_custom_type_script = "uid://bu8h6vkwdeuky"

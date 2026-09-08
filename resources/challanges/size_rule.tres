@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SizeRule" load_steps=2 format=3 uid="uid://8haovkh5hrk3"]
+
+[ext_resource type="Script" uid="uid://cauavg1dsvsya" path="res://scripts/experiments/size_rule.gd" id="1_5lk3j"]
+
+[resource]
+script = ExtResource("1_5lk3j")
+minimum_difficulty = 3
+metadata/_custom_type_script = "uid://cauavg1dsvsya"
