@@ -221,6 +221,8 @@ func _prepare_round() -> bool:
 			generation_hints
 		)
 	)
+	
+	print("DATOS TRAINING: ", _get_training_options())
 
 	if result == null:
 		push_error("OptionGenerator no pudo generar un RuleResult.")
@@ -253,6 +255,7 @@ func _record_training_round(
 ) -> void:
 
 	var difficulty := challenge_manager.get_current_difficulty(score)
+	var training_options := _get_training_options()
 
 	var round_data := {
 		"round": TrainDataManager.current_match["rounds"].size() + 1,
@@ -267,7 +270,9 @@ func _record_training_round(
 
 		"time_limit": current_request.time_limit,
 
-		"options_count": options.size(),
+		"options_count": training_options.size(),
+
+		"options": training_options,
 
 		"correct_index": current_correct_index,
 
@@ -275,19 +280,29 @@ func _record_training_round(
 
 		"reaction_time": reaction_time,
 
-		"correct": correct
+		"correct": correct,
+
+		"player_state": {
+			"score": score,
+			"streak": streak,
+			"lives": lives
+		}
 	}
 
 	TrainDataManager.record_round(round_data)
-
 
 func _get_training_options() -> Array:
 	var training_options: Array = []
 
 	for index in range(options.size()):
-		var creature: OptionCreature = options[index].creature
+		var card: OptionCard = options[index]
 
-		if not creature.visible:
+		if not card.visible:
+			continue
+
+		var creature: OptionCreature = card.creature
+
+		if creature == null:
 			continue
 
 		var creature_data := {
@@ -443,6 +458,12 @@ func _on_option_selected(
 					reaction_time,
 					is_correct
 				)
+				
+	_record_training_round(
+		selected_index,
+		reaction_time,
+		is_correct
+	)
 
 	buddy_brain.evaluate_current_experiment(
 		selected_index,
@@ -493,6 +514,8 @@ func _end_game() -> void:
 	print("GAME OVER")
 	print("Puntuación final: ", score)
 	print("Mejor racha: ", best_streak)
+	
+	TrainDataManager.end_match()
 
 func _next_round() -> void:
 	await get_tree().create_timer(0.6).timeout
@@ -542,6 +565,7 @@ func _fail_round(
 	_show_failure_rule()
 	
 	player_profile.register_reaction_time(reaction_time)
+	
 
 	match reason:
 		FailReason.WRONG_ANSWER:
@@ -551,6 +575,12 @@ func _fail_round(
 			SoundManager.play(timeout_sound)
 			time_remaining = 0.0
 			hud.show_timer(0.0)
+			
+			_record_training_round(
+				-1,
+				reaction_time,
+				false
+			)
 	
 	_play_streak_break_sound()
 	_explain_failed_round(reason)

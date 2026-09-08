@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3 uid="uid://cc0nab5ysdf6f"]
+[gd_scene format=3 uid="uid://cc0nab5ysdf6f"]
 
 [ext_resource type="Script" uid="uid://c2adqu24knm4a" path="res://scripts/gameplay/main.gd" id="1_0wfyh"]
 
-[node name="Main" type="Control"]
+[node name="Main" type="Control" unique_id=735541241]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_0wfyh")
 
-[node name="SceneContainer" type="Control" parent="."]
+[node name="SceneContainer" type="Control" parent="." unique_id=1593015947]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
