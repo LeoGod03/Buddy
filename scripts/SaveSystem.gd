@@ -7,7 +7,11 @@ var best_score := 0
 var best_streak := 0
 var games_played := 0
 var language := 0
+var profile_configured: bool = false
 
+var player_nickname: String = ""
+var player_age_range: String = ""
+var player_sex: String = ""
 
 var music_enabled := true
 var sound_enabled := true
@@ -24,7 +28,11 @@ func save_game() -> void:
 		"sound_enabled": sound_enabled,
 		"last_buddy_analysis": last_buddy_analysis,
 		"last_buddy_analysis_keys": last_buddy_analysis_keys,
-		"language": language
+		"language": language,
+		"profile_configured": profile_configured,
+		"player_nickname": player_nickname,
+		"player_age_range": player_age_range,
+		"player_sex": player_sex,
 	}
 
 	var file := FileAccess.open(
@@ -101,4 +109,18 @@ func load_game() -> void:
 		last_buddy_analysis_keys.append(str(key))
 	
 	language = data.get("language", 0)
+	profile_configured = data.get("profile_configured", false)
 	
+	player_nickname = data.get(
+		"player_nickname",
+		""
+	)
+
+	player_age_range = data.get(
+		"player_age_range",
+		""
+	)
+
+	player_sex = data.get(
+		"player_sex",
+		"")
