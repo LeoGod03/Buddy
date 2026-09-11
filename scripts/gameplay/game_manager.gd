@@ -256,7 +256,15 @@ func _record_training_round(
 
 	var difficulty := challenge_manager.get_current_difficulty(score)
 	var training_options := _get_training_options()
-
+	var columns := options_container.columns
+	var rows := ceili(
+		float(training_options.size()) /
+		float(columns)
+	)
+	
+	var interruption := (
+		TrainDataManager.get_round_interruption_data()
+	)
 	var round_data := {
 		"round": TrainDataManager.current_match["rounds"].size() + 1,
 
@@ -271,6 +279,11 @@ func _record_training_round(
 		"time_limit": current_request.time_limit,
 
 		"options_count": training_options.size(),
+		
+		"grid": {
+			"columns": columns,
+			"rows": rows
+		},
 
 		"options": training_options,
 
@@ -281,6 +294,8 @@ func _record_training_round(
 		"reaction_time": reaction_time,
 
 		"correct": correct,
+		
+		"interruption": interruption,
 
 		"player_state": {
 			"score": score,
@@ -515,7 +530,11 @@ func _end_game() -> void:
 	print("Puntuación final: ", score)
 	print("Mejor racha: ", best_streak)
 	
-	TrainDataManager.end_match()
+	
+	TrainDataManager.end_match(
+		"game_over"
+	)
+
 
 func _next_round() -> void:
 	await get_tree().create_timer(0.6).timeout
