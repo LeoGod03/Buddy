@@ -36,10 +36,10 @@ theme_override_constants/margin_bottom = 40
 
 [node name="Content" type="VBoxContainer" parent="MainMargin" unique_id=1996984466]
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 28
 
 [node name="Separator2" type="Control" parent="MainMargin/Content" unique_id=220184482]
-custom_minimum_size = Vector2(0, 100)
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 
 [node name="Title" type="Label" parent="MainMargin/Content" unique_id=1133067633]
@@ -51,47 +51,54 @@ autowrap_mode = 3
 
 [node name="Subtitle" type="Label" parent="MainMargin/Content" unique_id=1846449508]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 24
 text = "Estos datos nos ayudarán a conocer mejor cómo juegas."
 horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="NicknameLabel" type="Label" parent="MainMargin/Content" unique_id=1518455262]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 32
 text = "NickName:"
 
 [node name="NickNameInput" type="LineEdit" parent="MainMargin/Content" unique_id=1256753083]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 placeholder_text = "Escribe tu nickname"
 max_length = 16
 clear_button_enabled = true
 
+[node name="NicknameStatusLabel" type="Label" parent="MainMargin/Content" unique_id=72003482]
+unique_name_in_owner = true
+layout_mode = 2
+
 [node name="AgeRangeLabel" type="Label" parent="MainMargin/Content" unique_id=466985137]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 32
 text = "Rango de edad"
 
 [node name="AgeRangeOption" type="OptionButton" parent="MainMargin/Content" unique_id=2018320104]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 
 [node name="SexLabel" type="Label" parent="MainMargin/Content" unique_id=394562891]
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 32
 text = "Sexo:"
 
 [node name="SexOption" type="OptionButton" parent="MainMargin/Content" unique_id=689711890]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_override_font_sizes/font_size = 28
 
 [node name="PrivacyLabel" type="Label" parent="MainMargin/Content" unique_id=1733790033]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 28
 text = "Tus datos se usarán para analizar patrones de juego y mejorar Buddy."
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -100,14 +107,17 @@ autowrap_mode = 3
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 24
 text = "Continuar"
 
 [node name="Separator" type="Control" parent="MainMargin/Content" unique_id=1491868284]
-custom_minimum_size = Vector2(0, 100)
+custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="MainMargin/Content" unique_id=1900338648]
-custom_maximum_size = Vector2(-1, 450)
+custom_maximum_size = Vector2(-1, 200)
 layout_mode = 2
 texture = ExtResource("2_2lg4e")
+stretch_mode = 3
+
+[node name="RegisterRequest" type="HTTPRequest" parent="." unique_id=1852795058]

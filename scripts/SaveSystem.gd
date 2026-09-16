@@ -12,6 +12,7 @@ var profile_configured: bool = false
 var player_nickname: String = ""
 var player_age_range: String = ""
 var player_sex: String = ""
+var player_id: String = ""
 
 var music_enabled := true
 var sound_enabled := true
@@ -33,6 +34,7 @@ func save_game() -> void:
 		"player_nickname": player_nickname,
 		"player_age_range": player_age_range,
 		"player_sex": player_sex,
+		"player_id": player_id,
 	}
 
 	var file := FileAccess.open(
@@ -54,10 +56,13 @@ func save_game() -> void:
 	print("Ruta: ", ProjectSettings.globalize_path(SAVE_PATH))
 	
 func load_game() -> void:
-	print("===== LOAD =====")
-	print(FileAccess.file_exists(SAVE_PATH))
+
 	
 	if !FileAccess.file_exists(SAVE_PATH):
+		player_id = _generate_player_id()
+		save_game()
+
+		print("Nuevo Player ID: ", player_id)
 		return
 		
 
@@ -124,3 +129,37 @@ func load_game() -> void:
 	player_sex = data.get(
 		"player_sex",
 		"")
+		
+	player_id = data.get(
+	"player_id",
+	""
+	)
+
+	if player_id.is_empty():
+		player_id = _generate_player_id()
+		save_game()
+
+	print("Player ID: ", player_id)
+
+func _generate_player_id() -> String:
+	var crypto := Crypto.new()
+	var bytes := crypto.generate_random_bytes(16)
+
+	# UUID v4
+	bytes[6] = (bytes[6] & 0x0F) | 0x40
+	bytes[8] = (bytes[8] & 0x3F) | 0x80
+
+	return (
+		"%02x%02x%02x%02x-" +
+		"%02x%02x-" +
+		"%02x%02x-" +
+		"%02x%02x-" +
+		"%02x%02x%02x%02x%02x%02x"
+	) % [
+		bytes[0], bytes[1], bytes[2], bytes[3],
+		bytes[4], bytes[5],
+		bytes[6], bytes[7],
+		bytes[8], bytes[9],
+		bytes[10], bytes[11], bytes[12],
+		bytes[13], bytes[14], bytes[15]
+	]

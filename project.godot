@@ -28,6 +28,7 @@ SoundManager="*res://scenes/sound_manager.tscn"
 VoiceManager="*res://scripts/voice_manager.gd"
 TrainDataManager="*res://scripts/train_data_manager.gd"
 RuleGenerator="*res://scripts/challange/rules_generator.gd"
+OnlineManager="*uid://ergx1vdqlgb2"
 
 [display]
 

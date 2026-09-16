@@ -1,0 +1,257 @@
+extends Node
+
+
+signal connected
+signal disconnected
+signal server_message(data: Dictionary)
+
+
+const SERVER_URL := \
+	"wss://buddy-training-api.leo-0303102001.workers.dev/online"
+
+const MATCH_SERVER_URL := \
+	"wss://buddy-training-api.leo-0303102001.workers.dev/online/match"
+	
+	
+var current_match_id: String = ""
+var connecting_to_match: bool = false
+var connection_type: String = "matchmaker"
+
+var socket: WebSocketPeer
+var is_connected: bool = false
+
+
+func connect_to_server() -> void:
+	if is_connected:
+		print("OnlineManager: Ya estamos conectados.")
+		return
+
+	connection_type = "matchmaker"
+	socket = WebSocketPeer.new()
+
+	var error := socket.connect_to_url(SERVER_URL)
+
+	if error != OK:
+		print(
+			"OnlineManager: Error iniciando conexión: ",
+			error
+		)
+		socket = null
+		return
+
+	print("OnlineManager: Conectando...")
+
+
+func _process(_delta: float) -> void:
+	if socket == null:
+		return
+
+	socket.poll()
+
+	var state := socket.get_ready_state()
+
+	match state:
+
+		WebSocketPeer.STATE_OPEN:
+			if !is_connected:
+
+				is_connected = true
+
+				print(
+					"OnlineManager: Conectado a ",
+					connection_type
+				)
+
+				if connection_type == "match":
+
+					send_message({
+						"type": "JOIN_MATCH",
+						"player_id": SaveGame.player_id
+					})
+
+				else:
+					connected.emit()
+
+			_read_messages()
+
+
+		WebSocketPeer.STATE_CLOSED:
+
+			var close_code := socket.get_close_code()
+			var close_reason := socket.get_close_reason()
+
+			print(
+				"OnlineManager: WebSocket cerrado. ",
+				"Code: ",
+				close_code,
+				" Reason: ",
+				close_reason
+			)
+
+			is_connected = false
+			socket = null
+
+			if connecting_to_match:
+				connecting_to_match = false
+				_connect_to_match()
+			else:
+				disconnected.emit()
+
+
+func _read_messages() -> void:
+	while socket.get_available_packet_count() > 0:
+
+		var packet := socket.get_packet()
+		var text := packet.get_string_from_utf8()
+
+		print(
+			"OnlineManager <- ",
+			text
+		)
+
+		var json := JSON.new()
+
+		if json.parse(text) != OK:
+			print(
+				"OnlineManager: JSON inválido."
+			)
+			continue
+
+		var data = json.data
+
+		if typeof(data) != TYPE_DICTIONARY:
+			continue
+
+
+		var message_type: String = data.get("type", "")
+
+		match message_type:
+
+			"CONNECTED":
+				_join_queue()
+
+			"MATCH_FOUND":
+				_handle_match_found(data)
+
+			"ROOM_JOINED":
+				print(
+					"OnlineManager: Entramos a la sala ",
+					data.get("match_id", "")
+				)
+
+			"ROOM_STATUS":
+				print(
+					"OnlineManager: Jugadores en sala: ",
+					data.get("connected_players", 0),
+					"/",
+					data.get("expected_players", 0)
+				)
+				
+			"MATCH_READY":
+				print(
+					"OnlineManager: ¡Partida lista!"
+				)
+
+				print(
+					"Jugadores: ",
+					data.get("players", [])
+				)
+
+		server_message.emit(data)
+
+
+func send_message(data: Dictionary) -> void:
+	if socket == null:
+		return
+
+	if socket.get_ready_state() != WebSocketPeer.STATE_OPEN:
+		return
+
+	var text := JSON.stringify(data)
+
+	socket.send_text(text)
+
+	print(
+		"OnlineManager -> ",
+		text
+	)
+
+
+func disconnect_from_server() -> void:
+	if socket == null:
+		return
+
+	socket.close()
+
+
+func _join_queue() -> void:
+	if SaveGame.player_id.is_empty():
+		print(
+			"OnlineManager: No existe player_id."
+		)
+		return
+
+	if SaveGame.player_nickname.is_empty():
+		print(
+			"OnlineManager: No existe nickname."
+		)
+		return
+
+
+	send_message({
+		"type": "JOIN_QUEUE",
+		"player_id": SaveGame.player_id,
+		"nickname": SaveGame.player_nickname
+	})
+
+func _handle_match_found(data: Dictionary) -> void:
+
+	current_match_id = str(
+		data.get("match_id", "")
+	)
+
+	if current_match_id.is_empty():
+		print(
+			"OnlineManager: MATCH_FOUND sin match_id."
+		)
+		return
+
+	print(
+		"OnlineManager: Partida encontrada: ",
+		current_match_id
+	)
+
+	connecting_to_match = true
+
+	if socket != null:
+		socket.close()
+		
+func _connect_to_match() -> void:
+
+	if current_match_id.is_empty():
+		print(
+			"OnlineManager: No existe match_id."
+		)
+		return
+	connection_type = "match"
+	socket = WebSocketPeer.new()
+
+	var url := (
+		MATCH_SERVER_URL +
+		"?match_id=" +
+		current_match_id
+	)
+
+	print(
+		"OnlineManager: Conectando a GameMatch..."
+	)
+
+	var error := socket.connect_to_url(url)
+
+	if error != OK:
+		print(
+			"OnlineManager: Error conectando a GameMatch: ",
+			error
+		)
+
+		socket = null
