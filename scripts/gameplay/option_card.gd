@@ -112,9 +112,11 @@ func show_normal() -> void:
 
 	visual_root.position = Vector2.ZERO
 	visual_root.scale = Vector2.ONE
+	visual_root.modulate.a = 1.0
 	scale = base_scale
 
-	_animate_panel_color(COLOR_NORMAL)
+	if panel_style != null:
+		panel_style.bg_color = COLOR_NORMAL
 
 
 func show_correct() -> void:

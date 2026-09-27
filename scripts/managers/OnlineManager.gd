@@ -4,6 +4,7 @@ extends Node
 signal connected
 signal disconnected
 signal server_message(data: Dictionary)
+signal online_round_started(data: Dictionary)
 
 
 const SERVER_URL := \
@@ -156,9 +157,16 @@ func _read_messages() -> void:
 					"Jugadores: ",
 					data.get("players", [])
 				)
+			"ROUND_START":
+				_handle_round_start(data)
+				
+			"ANSWER_REJECTED":
+				print(
+					"OnlineManager: respuesta rechazada: ",
+					data.get("reason", "")
+				)
 
 		server_message.emit(data)
-
 
 func send_message(data: Dictionary) -> void:
 	if socket == null:
@@ -182,7 +190,6 @@ func disconnect_from_server() -> void:
 		return
 
 	socket.close()
-
 
 func _join_queue() -> void:
 	if SaveGame.player_id.is_empty():
@@ -255,3 +262,79 @@ func _connect_to_match() -> void:
 		)
 
 		socket = null
+
+func _handle_round_start(data: Dictionary) -> void:
+	print(
+		"OnlineManager: Ronda online ",
+		data.get("round", 0)
+	)
+
+	online_round_started.emit(data)
+
+func send_player_ready() -> void:
+
+	if socket.get_ready_state() != WebSocketPeer.STATE_OPEN:
+		push_error(
+			"OnlineManager: no hay conexión para enviar PLAYER_READY."
+		)
+		return
+
+	var message := {
+		"type": "PLAYER_READY"
+	}
+
+	socket.send_text(
+		JSON.stringify(message)
+	)
+
+	print(
+		"OnlineManager: PLAYER_READY enviado."
+	)
+
+func send_game_loaded() -> void:
+
+	if socket.get_ready_state() != WebSocketPeer.STATE_OPEN:
+		push_error(
+			"OnlineManager: no hay conexión para enviar GAME_LOADED."
+		)
+		return
+
+	var message := {
+		"type": "GAME_LOADED"
+	}
+
+	socket.send_text(
+		JSON.stringify(message)
+	)
+
+	print(
+		"OnlineManager: GAME_LOADED enviado."
+	)
+	
+func send_answer(
+	round_number: int,
+	selected_index: int
+) -> void:
+
+	if socket.get_ready_state() != WebSocketPeer.STATE_OPEN:
+		push_error(
+			"OnlineManager: no hay conexión para enviar ANSWER."
+		)
+		return
+
+	var message := {
+		"type": "ANSWER",
+		"round": round_number,
+		"selected_index": selected_index
+	}
+
+	socket.send_text(
+		JSON.stringify(message)
+	)
+
+	print(
+		"OnlineManager: ANSWER enviada | ronda: ",
+		round_number,
+		" | opción: ",
+		selected_index
+	)

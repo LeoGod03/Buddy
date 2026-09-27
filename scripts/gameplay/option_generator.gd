@@ -1151,3 +1151,69 @@ func set_difficulty(difficulty: int) -> void:
 		" | total: ",
 		options.size()
 	)
+
+func apply_online_round(
+	options_data: Array,
+) -> void:
+
+	if options_data.is_empty():
+		push_error(
+			"OptionGenerator: ronda online sin opciones."
+		)
+		return
+
+	active_options_count = mini(
+		options_data.size(),
+		options.size()
+	)
+
+	_update_option_visibility()
+
+	for index in range(active_options_count):
+
+		var raw_data = options_data[index]
+
+		if typeof(raw_data) != TYPE_DICTIONARY:
+			push_error(
+				"OptionGenerator: opción online inválida."
+			)
+			continue
+
+		var data := CreatureData.new()
+
+		data.color = int(
+			raw_data.get(
+				"color",
+				CreatureData.CreatureColor.BLUE
+			)
+		)
+
+		data.emotion = int(
+			raw_data.get(
+				"emotion",
+				CreatureData.CreatureEmotion.NEUTRAL
+			)
+		)
+
+		data.size = int(
+			raw_data.get(
+				"size",
+				CreatureData.CreatureSize.MEDIUM
+			)
+		)
+
+		data.shape = int(
+			raw_data.get(
+				"shape",
+				CreatureData.CreatureShape.BUDDY
+			)
+		)
+
+		options[index].set_data(data)
+
+	print(
+		"Ronda online aplicada | correcta: ",
+		correct_index,
+		" | opciones: ",
+		active_options_count
+	)

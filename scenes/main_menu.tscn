@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://bhvbu28uplljd"]
+[gd_scene format=3 uid="uid://bhvbu28uplljd"]
 
 [ext_resource type="Script" uid="uid://bagrjya5d47hy" path="res://scripts/gameplay/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="PackedScene" uid="uid://bco4q6tr765lr" path="res://scenes/buddy.tscn" id="1_l6cm7"]
@@ -10,7 +10,7 @@ corner_radius_top_right = 250
 corner_radius_bottom_right = 250
 corner_radius_bottom_left = 250
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=1558683247]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ekxnf")
 
-[node name="Background" type="Control" parent="."]
+[node name="Background" type="Control" parent="." unique_id=894406330]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +27,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BaseColor" type="ColorRect" parent="Background"]
+[node name="BaseColor" type="ColorRect" parent="Background" unique_id=1525014485]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,7 +36,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.08235294, 0.101960786, 0.18039216, 1)
 
-[node name="BlobTopLeft" type="Panel" parent="Background"]
+[node name="BlobTopLeft" type="Panel" parent="Background" unique_id=356469007]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(500, 500)
 layout_mode = 0
@@ -46,7 +46,7 @@ offset_right = 320.0
 offset_bottom = 320.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ekxnf")
 
-[node name="BlobTopRight" type="Panel" parent="Background"]
+[node name="BlobTopRight" type="Panel" parent="Background" unique_id=1723623341]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(500, 500)
 layout_mode = 0
@@ -56,7 +56,7 @@ offset_right = 1200.0
 offset_bottom = 280.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ekxnf")
 
-[node name="BlobBottomLeft" type="Panel" parent="Background"]
+[node name="BlobBottomLeft" type="Panel" parent="Background" unique_id=1795417424]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(500, 500)
 layout_mode = 0
@@ -66,7 +66,7 @@ offset_right = 280.0
 offset_bottom = 1200.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ekxnf")
 
-[node name="BlobBottomRight" type="Panel" parent="Background"]
+[node name="BlobBottomRight" type="Panel" parent="Background" unique_id=1157200143]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(500, 500)
 layout_mode = 0
@@ -76,7 +76,7 @@ offset_right = 1200.0
 offset_bottom = 1150.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ekxnf")
 
-[node name="Decoration1" type="Label" parent="Background"]
+[node name="Decoration1" type="Label" parent="Background" unique_id=1606925610]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 120.0
@@ -87,7 +87,7 @@ theme_override_font_sizes/font_size = 40
 text = "✦"
 horizontal_alignment = 1
 
-[node name="Decoration2" type="Label" parent="Background"]
+[node name="Decoration2" type="Label" parent="Background" unique_id=1578916155]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 850.0
@@ -98,7 +98,7 @@ theme_override_font_sizes/font_size = 40
 text = "✧"
 horizontal_alignment = 1
 
-[node name="Decoration3" type="Label" parent="Background"]
+[node name="Decoration3" type="Label" parent="Background" unique_id=1472274714]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 200.0
@@ -109,7 +109,7 @@ theme_override_font_sizes/font_size = 40
 text = "○"
 horizontal_alignment = 1
 
-[node name="Decoration4" type="Label" parent="Background"]
+[node name="Decoration4" type="Label" parent="Background" unique_id=1809892497]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 900.0
@@ -120,7 +120,7 @@ theme_override_font_sizes/font_size = 40
 text = "+"
 horizontal_alignment = 1
 
-[node name="MainMargin" type="MarginContainer" parent="."]
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=1052931747]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -133,36 +133,36 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 60
 theme_override_constants/margin_bottom = 40
 
-[node name="MainLayout" type="VBoxContainer" parent="MainMargin"]
+[node name="MainLayout" type="VBoxContainer" parent="MainMargin" unique_id=1004065552]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 15
 alignment = 1
 
-[node name="TitleLabel" type="Label" parent="MainMargin/MainLayout"]
+[node name="TitleLabel" type="Label" parent="MainMargin/MainLayout" unique_id=1418801042]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "BUDDY"
 horizontal_alignment = 1
 
-[node name="BuddySection" type="VBoxContainer" parent="MainMargin/MainLayout"]
+[node name="BuddySection" type="VBoxContainer" parent="MainMargin/MainLayout" unique_id=419863575]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 18
 alignment = 1
 
-[node name="BuddyContainer" type="Control" parent="MainMargin/MainLayout/BuddySection"]
+[node name="BuddyContainer" type="Control" parent="MainMargin/MainLayout/BuddySection" unique_id=882322816]
 custom_minimum_size = Vector2(0, 300)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Buddy" parent="MainMargin/MainLayout/BuddySection/BuddyContainer" instance=ExtResource("1_l6cm7")]
+[node name="Buddy" parent="MainMargin/MainLayout/BuddySection/BuddyContainer" unique_id=1919855137 instance=ExtResource("1_l6cm7")]
 unique_name_in_owner = true
 position = Vector2(300, 155)
 scale = Vector2(6, 6)
 
-[node name="DialogueLabel" type="Label" parent="MainMargin/MainLayout"]
+[node name="DialogueLabel" type="Label" parent="MainMargin/MainLayout" unique_id=1272539553]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
@@ -172,7 +172,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="Instruccion" type="Label" parent="MainMargin/MainLayout"]
+[node name="Instruccion" type="Label" parent="MainMargin/MainLayout" unique_id=1378285259]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
@@ -182,48 +182,48 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="ButtonsCenter" type="CenterContainer" parent="MainMargin/MainLayout"]
+[node name="ButtonsCenter" type="CenterContainer" parent="MainMargin/MainLayout" unique_id=1156095391]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Buttons" type="VBoxContainer" parent="MainMargin/MainLayout/ButtonsCenter"]
+[node name="Buttons" type="VBoxContainer" parent="MainMargin/MainLayout/ButtonsCenter" unique_id=1366354081]
 custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
 theme_override_constants/separation = 35
 
-[node name="PlayButton" type="Button" parent="MainMargin/MainLayout/ButtonsCenter/Buttons"]
+[node name="PlayButton" type="Button" parent="MainMargin/MainLayout/ButtonsCenter/Buttons" unique_id=1653786751]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(420, 64)
 layout_mode = 2
 text = "JUGAR"
 
-[node name="VersusButton" type="Button" parent="MainMargin/MainLayout/ButtonsCenter/Buttons"]
+[node name="VersusButton" type="Button" parent="MainMargin/MainLayout/ButtonsCenter/Buttons" unique_id=1031307031]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(420, 64)
 layout_mode = 2
 text = "JUGAR"
 
-[node name="StatisticsButton" type="Button" parent="MainMargin/MainLayout/ButtonsCenter/Buttons"]
+[node name="StatisticsButton" type="Button" parent="MainMargin/MainLayout/ButtonsCenter/Buttons" unique_id=1147033968]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(420, 64)
 layout_mode = 2
 text = "ESTADISTICAS"
 
-[node name="SettingsButton" type="Button" parent="MainMargin/MainLayout/ButtonsCenter/Buttons"]
+[node name="SettingsButton" type="Button" parent="MainMargin/MainLayout/ButtonsCenter/Buttons" unique_id=1975269229]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(420, 64)
 layout_mode = 2
 text = "AJUSTES"
 
-[node name="HSeparator" type="HSeparator" parent="MainMargin/MainLayout"]
+[node name="HSeparator" type="HSeparator" parent="MainMargin/MainLayout" unique_id=771129312]
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="Space" type="Control" parent="MainMargin/MainLayout"]
+[node name="Space" type="Control" parent="MainMargin/MainLayout" unique_id=1604040425]
 custom_minimum_size = Vector2(0, 75)
 layout_mode = 2
 
-[node name="VersionLabel" type="Label" parent="MainMargin/MainLayout"]
+[node name="VersionLabel" type="Label" parent="MainMargin/MainLayout" unique_id=1933781491]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
@@ -231,3 +231,5 @@ theme_override_font_sizes/font_size = 24
 text = "v1.0 SOFTWARE PROTOTYPE          Lion Game Studio"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="pressed" from="MainMargin/MainLayout/ButtonsCenter/Buttons/VersusButton" to="." method="_on_online_pressed"]

@@ -57,5 +57,6 @@ func duplicate_data() -> CreatureData:
 	copy.color = color
 	copy.emotion = emotion
 	copy.size = size
+	copy.shape = shape
 
 	return copy

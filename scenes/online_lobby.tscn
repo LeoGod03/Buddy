@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://d4lbsvvqi7uaj"]
+
+[ext_resource type="Script" uid="uid://dl2j83cffg2yo" path="res://scripts/online_lobby.gd" id="1_vr1fq"]
+
+[node name="OnlineLobby" type="Control" unique_id=198208422]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vr1fq")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1082441449]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.36862746)
+
+[node name="MainContainer" type="VBoxContainer" parent="." unique_id=1488112934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MainContainer" unique_id=441139332]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "BUSCANDO JUGADORES....."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayersLabel" type="Label" parent="MainContainer" unique_id=1913691236]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "1 / 10 jugadores"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="MainContainer" unique_id=129455774]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Esperando jugadores..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CancelButton" type="Button" parent="MainContainer" unique_id=1574523840]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "CANCELAR"
+
+[node name="MatchProgress" type="ProgressBar" parent="." unique_id=567996152]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 0
+offset_left = 217.0
+offset_top = 958.0
+offset_right = 499.0
+offset_bottom = 1008.0

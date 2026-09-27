@@ -590,3 +590,8 @@ func _animate_button_press(button: Button) -> void:
 	).set_ease(
 		Tween.EASE_OUT
 	)
+
+func _on_online_pressed() -> void:
+	get_tree().change_scene_to_file(
+		"res://scenes/online_lobby.tscn"
+	)

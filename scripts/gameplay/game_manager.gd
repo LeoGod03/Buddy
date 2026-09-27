@@ -28,7 +28,14 @@ class_name GameManager
 @onready var failure_rule_panel: PanelContainer = %FailureRulePanel
 @onready var failure_rule_label: RichTextLabel = %FailureRuleLabel
 
+@export var online_mode: bool = false
 
+@onready var round_results: Control = get_node_or_null("%RoundResults")
+@onready var results_title: Label = get_node_or_null("%ResultsTitle")
+@onready var results_list: VBoxContainer = get_node_or_null("%ResultsList")
+@onready var results_status: Label = get_node_or_null("%ResultsStatus")
+
+var current_online_round: int = 0
 var current_challenge: Challenge
 var options: Array[OptionCard] = []
 var round_start_time: float = 0.0
@@ -46,6 +53,7 @@ var lives: int = MAX_LIVES
 var game_over: bool = false
 
 enum GameState {
+	IDLE,
 	WAITING_INPUT,
 	REACTION
 }
@@ -55,19 +63,37 @@ enum FailReason {
 }
 
 
-var game_state := GameState.WAITING_INPUT
+var game_state := GameState.IDLE
 var current_request: RuleRequest
+
+@onready var disconnect_overlay: Control = %DisconnectOverlay
+@onready var disconnect_title: Label = %DisconnectTitle
+@onready var disconnect_message: Label = %DisconnectMessage
+@onready var disconnect_menu_button: Button = %DisconnectMenuButton
 
 func _ready() -> void:
 	randomize()
 	MusicManager.play_game()
 	SaveGame.load_game()
+	
+	if !OnlineManager.online_round_started.is_connected(
+	_on_online_round_started
+	):
+		OnlineManager.online_round_started.connect(
+			_on_online_round_started
+		)
 
 	best_streak = SaveGame.best_streak
 	best_score = SaveGame.best_score
 	await get_tree().process_frame
 
 	option_generator.setup(options_container)
+	if not disconnect_menu_button.pressed.is_connected(
+		_on_disconnect_menu_pressed
+	):
+		disconnect_menu_button.pressed.connect(
+			_on_disconnect_menu_pressed
+		)
 
 	buddy_brain.setup(
 		buddy_dialogue,
@@ -85,7 +111,14 @@ func _ready() -> void:
 
 	_register_options()
 
-	start_game()
+	if online_mode:
+		OnlineManager.server_message.connect(
+			_on_online_server_message
+		)
+
+		OnlineManager.send_game_loaded()
+	else:
+		start_game()
 
 func _process(delta: float) -> void:
 	debug_panel.update_data(
@@ -107,6 +140,12 @@ func _process(delta: float) -> void:
 			SoundManager.play(tick_sound)
 
 	if time_remaining <= 0.0:
+		if online_mode:
+			time_remaining = 0.0
+			hud.show_timer(0.0)
+			game_state = GameState.REACTION
+			return
+
 		_on_time_over()
 
 func _register_options() -> void:
@@ -141,6 +180,7 @@ func start_game() -> void:
 	lives_display.update_lives(lives)
 	streak_display.hide_streak()
 	game_over_panel.hide_panel()
+	game_state = GameState.WAITING_INPUT
 	
 	TrainDataManager.start_match(
 		player_profile.nickname,
@@ -253,6 +293,13 @@ func _record_training_round(
 	reaction_time: float,
 	correct: bool
 ) -> void:
+	
+	if current_request == null:
+		print(
+			"GameManager: no se registra ronda; " +
+			"no hay una ronda activa."
+		)
+		return
 
 	var difficulty := challenge_manager.get_current_difficulty(score)
 	var training_options := _get_training_options()
@@ -349,9 +396,11 @@ func _enable_player_input() -> void:
 func _on_option_selected(
 	creature: OptionCreature
 ) -> void:
+		
+
 	if game_over:
 		return
-
+		
 	if game_state != GameState.WAITING_INPUT:
 		return
 
@@ -359,12 +408,6 @@ func _on_option_selected(
 		"GameManager recibió el clic de: ",
 		creature.name
 	)
-
-	if current_correct_index == -1:
-		push_warning(
-			"No se generó una opción correcta."
-		)
-		return
 
 	var selected_index := -1
 
@@ -379,6 +422,28 @@ func _on_option_selected(
 		)
 		return
 
+
+	# ==============================
+	# MODO ONLINE
+	# ==============================
+
+	if online_mode:
+		_on_online_option_selected(
+			selected_index
+		)
+		return
+
+
+	# ==============================
+	# MODO INDIVIDUAL
+	# ==============================
+
+	if current_correct_index == -1:
+		push_warning(
+			"No se generó una opción correcta."
+		)
+		return
+
 	var reaction_time := (
 		Time.get_ticks_msec() / 1000.0
 	) - round_start_time
@@ -388,7 +453,8 @@ func _on_option_selected(
 	)
 
 	var is_correct := (
-		selected_index == current_correct_index
+		selected_index ==
+		current_correct_index
 	)
 
 	if current_request != null:
@@ -898,3 +964,428 @@ func _format_instruction(request: RuleRequest) -> String:
 		
 
 	return instruction
+
+func _on_online_round_started(
+	data: Dictionary
+) -> void:
+	var options_data = data.get(
+		"options",
+		[]
+	)
+
+	option_generator.apply_online_round(
+		options_data
+	)
+
+	var instruction := str(
+		data.get(
+			"instruction",
+			""
+		)
+	)
+
+	hud.show_instruction(
+		instruction
+	)
+
+	var time_limit := float(
+		data.get(
+			"time_limit",
+			5.0
+		)
+	)
+
+	hud.show_timer(
+		time_limit
+	)
+
+	print(
+		"GameManager: Ronda online aplicada."
+	)
+
+func _on_online_server_message(data: Dictionary) -> void:
+
+	if !online_mode:
+		return
+
+	var message_type := str(
+		data.get("type", "")
+	)
+	
+	print(
+		"===== ONLINE EVENT ===== ",
+		message_type,
+		" | round: ",
+		data.get("round", "-"),
+		" | time: ",
+		Time.get_ticks_msec()
+	)
+
+	match message_type:
+
+		"ROUND_START":
+			_start_online_round(data)
+
+		"ANSWER_RESULT":
+			_handle_online_answer_result(data)
+			
+		"ROUND_RESULTS":
+			_handle_online_round_results(data)
+			
+		"ANSWER_TIMEOUT":
+			_handle_online_answer_timeout(data)
+			
+		"MATCH_CANCELLED":
+			_handle_online_match_cancelled(data)
+			
+func _start_online_round(data: Dictionary) -> void:
+	
+	print(
+		">>>>> START ROUND ",
+		data.get("round", 0),
+		" | time: ",
+		Time.get_ticks_msec()
+	)
+	current_online_round = int(
+		data.get("round", 0)
+	)
+
+	var options_data: Array = data.get(
+		"options",
+		[]
+	)
+
+	if options_data.is_empty():
+		push_error(
+			"GameManager: ROUND_START sin opciones."
+		)
+		return
+
+	option_generator.apply_online_round(
+		options_data
+	)
+
+	var instruction := str(
+		data.get("instruction", "")
+	)
+
+	var time_limit := float(
+		data.get("time_limit", 5.0)
+	)
+
+	hud.show_instruction(
+		instruction
+	)
+
+	time_remaining = time_limit
+
+	hud.show_timer(
+		time_remaining
+	)
+
+	last_tick_second = -1
+
+
+	if round_results != null:
+		round_results.hide()
+
+	for card in options:
+		card.show_normal()
+
+	round_start_time = (
+		Time.get_ticks_msec() / 1000.0
+	)
+
+	_enable_player_input()
+	
+
+
+func _on_online_option_selected(
+	selected_index: int
+) -> void:
+
+	if game_state != GameState.WAITING_INPUT:
+		return
+
+	# Bloqueamos inmediatamente más respuestas.
+	game_state = GameState.REACTION
+
+	OnlineManager.send_answer(
+		current_online_round,
+		selected_index
+	)
+
+	print(
+		"GameManager: respuesta online enviada | ",
+		selected_index
+	)
+
+func _handle_online_answer_result(
+	data: Dictionary
+) -> void:
+
+	var selected_index := int(
+		data.get("selected_index", -1)
+	)
+
+	var correct_index := int(
+		data.get("correct_index", -1)
+	)
+
+	var correct := bool(
+		data.get("correct", false)
+	)
+
+	var reaction_time := float(
+		data.get("reaction_time", 0.0)
+	)
+	
+	var points := int(
+		data.get("points", 0)
+	)
+
+	var total_score := int(
+		data.get("total_score", 0)
+	)
+
+	if selected_index < 0:
+		return
+
+	if selected_index >= options.size():
+		return
+
+	if correct_index < 0:
+		return
+
+	if correct_index >= options.size():
+		return
+
+
+	# Bloquear todas las cartas.
+	for card in options:
+		card.set_interactable(false)
+
+
+	# Mostrar la respuesta correcta.
+	options[correct_index].show_correct()
+
+
+	# Si eligió incorrectamente,
+	# mostrar también su selección.
+	if !correct:
+		options[selected_index].show_incorrect()
+		
+	score = total_score
+
+	score_display.show_score(
+		score,
+		points
+	)
+	
+	print(
+		"Resultado online | correcto: ",
+		correct,
+		" | tiempo: ",
+		reaction_time,
+		" | puntos: ",
+		points,
+		" | total: ",
+		total_score
+	)
+
+func _handle_online_round_results(
+	data: Dictionary
+) -> void:
+
+	if round_results == null:
+		return
+
+	game_state = GameState.IDLE
+
+	var round_number := int(
+		data.get("round", 0)
+	)
+
+	var ranking: Array = data.get(
+		"ranking",
+		[]
+	)
+
+	results_title.text = (
+		"RESULTADOS - RONDA " +
+		str(round_number)
+	)
+
+	# Limpiar resultados anteriores.
+	for child in results_list.get_children():
+		child.queue_free()
+
+
+	for player_data in ranking:
+
+		var position := int(
+			player_data.get(
+				"position",
+				0
+			)
+		)
+
+		var nickname := str(
+			player_data.get(
+				"nickname",
+				"Jugador"
+			)
+		)
+		
+		var player_id := str(
+			player_data.get(
+				"player_id",
+				""
+			)
+		)
+		
+		var display_name := nickname
+
+		if player_id == SaveGame.player_id:
+			display_name += " (TÚ)"
+
+		var points := int(
+			player_data.get(
+				"points",
+				0
+			)
+		)
+
+		var total_score := int(
+			player_data.get(
+				"total_score",
+				0
+			)
+		)
+
+
+		var row := Label.new()
+
+		row.horizontal_alignment = (
+			HORIZONTAL_ALIGNMENT_CENTER
+		)
+
+		row.text = (
+			str(position) +
+			". " +
+			display_name +
+			"    +" +
+			str(points) +
+			"    Total: " +
+			str(total_score)
+		)
+		
+		print(
+			">>>>> SHOW RESULTS ",
+			data.get("round", 0),
+			" | time: ",
+			Time.get_ticks_msec()
+		)
+
+		results_list.add_child(row)
+
+
+	results_status.text = \
+		"Preparando siguiente ronda..."
+
+	round_results.show()
+
+func _handle_online_answer_timeout(
+	data: Dictionary
+) -> void:
+
+	var correct_index := int(
+		data.get(
+			"correct_index",
+			-1
+		)
+	)
+
+	var total_score := int(
+		data.get(
+			"total_score",
+			score
+		)
+	)
+
+	game_state = GameState.REACTION
+
+	time_remaining = 0.0
+	hud.show_timer(0.0)
+
+	for card in options:
+		card.set_interactable(false)
+
+	if (
+		correct_index >= 0 and
+		correct_index < options.size()
+	):
+		options[
+			correct_index
+		].show_correct()
+
+	score = total_score
+
+	score_display.show_score(
+		score,
+		0
+	)
+
+	print(
+		"Tiempo agotado | ronda: ",
+		data.get("round", 0),
+		" | +0 puntos"
+	)
+
+
+func _handle_online_match_cancelled(
+	data: Dictionary
+) -> void:
+
+	game_state = GameState.IDLE
+	game_over = true
+
+	time_remaining = 0.0
+	hud.show_timer(0.0)
+
+	for card in options:
+		card.set_interactable(false)
+
+	var disconnected_name := str(
+		data.get(
+			"disconnected_player_nickname",
+			"El otro jugador"
+		)
+	)
+
+	disconnect_title.text = (
+		"PARTIDA TERMINADA"
+	)
+
+	disconnect_message.text = (
+		disconnected_name +
+		" abandonó la partida.\n\n" +
+		"No hay suficientes jugadores " +
+		"para continuar."
+	)
+
+	disconnect_overlay.show()
+
+	print(
+		"PARTIDA CANCELADA | ",
+		disconnected_name,
+		" abandonó la partida."
+	)
+
+func _on_disconnect_menu_pressed() -> void:
+
+	OnlineManager.disconnect_from_server()
+
+	get_tree().change_scene_to_file(
+		"res://scenes/main_menu.tscn"
+	)
