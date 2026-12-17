@@ -71,16 +71,28 @@ var current_request: RuleRequest
 @onready var disconnect_message: Label = %DisconnectMessage
 @onready var disconnect_menu_button: Button = %DisconnectMenuButton
 
+@onready var result_status: Label = %ResultStatus
+@onready var result_points: Label = %ResultPoints
+@onready var result_time: Label = %ResultTime
+@onready var ranking_title: Label = %RankingTitle
+
 func _ready() -> void:
 	randomize()
 	MusicManager.play_game()
 	SaveGame.load_game()
 	
 	if !OnlineManager.online_round_started.is_connected(
-	_on_online_round_started
+		_on_online_round_started
 	):
 		OnlineManager.online_round_started.connect(
 			_on_online_round_started
+		)
+		
+	if not OnlineManager.match_results_received.is_connected(
+		_on_online_match_results
+	):
+		OnlineManager.match_results_received.connect(
+			_on_online_match_results
 		)
 
 	best_streak = SaveGame.best_streak
@@ -88,12 +100,8 @@ func _ready() -> void:
 	await get_tree().process_frame
 
 	option_generator.setup(options_container)
-	if not disconnect_menu_button.pressed.is_connected(
-		_on_disconnect_menu_pressed
-	):
-		disconnect_menu_button.pressed.connect(
-			_on_disconnect_menu_pressed
-		)
+	
+
 
 	buddy_brain.setup(
 		buddy_dialogue,
@@ -112,9 +120,19 @@ func _ready() -> void:
 	_register_options()
 
 	if online_mode:
-		OnlineManager.server_message.connect(
+		if not OnlineManager.server_message.is_connected(
 			_on_online_server_message
-		)
+		):
+			OnlineManager.server_message.connect(
+				_on_online_server_message
+			)
+			
+		if not disconnect_menu_button.pressed.is_connected(
+			_on_disconnect_menu_pressed
+		):
+			disconnect_menu_button.pressed.connect(
+				_on_disconnect_menu_pressed
+			)
 
 		OnlineManager.send_game_loaded()
 	else:
@@ -787,7 +805,9 @@ func _update_grid_for_difficulty(difficulty: int) -> void:
 
 		required_options = randi_range(2, max_options)
 		required_options = mini(required_options, options.size())
-
+	
+	option_generator.active_options_count = required_options
+	
 	options_container.columns = columns
 
 	for index in range(options.size()):
@@ -1072,6 +1092,20 @@ func _start_online_round(data: Dictionary) -> void:
 	var time_limit := float(
 		data.get("time_limit", 5.0)
 	)
+	
+	var grid: Dictionary = data.get(
+		"grid",
+		{}
+	)
+
+	var columns := int(
+		grid.get(
+			"columns",
+			1
+		)
+	)
+
+	options_container.columns = columns
 
 	hud.show_instruction(
 		instruction
@@ -1098,8 +1132,6 @@ func _start_online_round(data: Dictionary) -> void:
 
 	_enable_player_input()
 	
-
-
 func _on_online_option_selected(
 	selected_index: int
 ) -> void:
@@ -1200,101 +1232,430 @@ func _handle_online_round_results(
 	if round_results == null:
 		return
 
+
 	game_state = GameState.IDLE
 
+
 	var round_number := int(
-		data.get("round", 0)
+		data.get(
+			"round",
+			0
+		)
 	)
+
 
 	var ranking: Array = data.get(
 		"ranking",
 		[]
 	)
 
+
 	results_title.text = (
-		"RESULTADOS - RONDA " +
-		str(round_number)
+		"RESULTADOS - RONDA %d"
+		% round_number
 	)
 
-	# Limpiar resultados anteriores.
+
+	ranking_title.text = (
+		"CLASIFICACIÓN"
+	)
+
+
+	# ========================================================
+	# LIMPIAR RESULTADOS ANTERIORES
+	# ========================================================
+
 	for child in results_list.get_children():
 		child.queue_free()
 
 
-	for player_data in ranking:
+	# ========================================================
+	# BUSCAR NUESTRO RESULTADO
+	# ========================================================
 
-		var position := int(
-			player_data.get(
-				"position",
-				0
-			)
+	var my_result: Dictionary = {}
+
+
+	for raw_player_data in ranking:
+
+		if typeof(raw_player_data) != TYPE_DICTIONARY:
+			continue
+
+
+		var player_data: Dictionary = (
+			raw_player_data
 		)
 
-		var nickname := str(
-			player_data.get(
-				"nickname",
-				"Jugador"
-			)
-		)
-		
+
 		var player_id := str(
 			player_data.get(
 				"player_id",
 				""
 			)
 		)
-		
-		var display_name := nickname
+
 
 		if player_id == SaveGame.player_id:
-			display_name += " (TÚ)"
+
+			my_result = player_data
+
+			break
+
+
+	# ========================================================
+	# MOSTRAR NUESTRO RESULTADO
+	# ========================================================
+
+	if not my_result.is_empty():
+
+		var correct := bool(
+			my_result.get(
+				"correct",
+				false
+			)
+		)
+
 
 		var points := int(
-			player_data.get(
+			my_result.get(
 				"points",
 				0
 			)
 		)
 
-		var total_score := int(
-			player_data.get(
-				"total_score",
-				0
+
+		var reaction_time := float(
+			my_result.get(
+				"reaction_time",
+				0.0
 			)
 		)
 
 
-		var row := Label.new()
+		if correct:
 
-		row.horizontal_alignment = (
-			HORIZONTAL_ALIGNMENT_CENTER
+			result_status.text = (
+				"✓ ¡CORRECTO!"
+			)
+
+			result_status.modulate = Color(
+				0.35,
+				1.0,
+				0.55
+			)
+
+		else:
+
+			result_status.text = (
+				"✕ INCORRECTO"
+			)
+
+			result_status.modulate = Color(
+				1.0,
+				0.4,
+				0.4
+			)
+
+
+		result_points.text = (
+			"+%d"
+			% points
 		)
 
-		row.text = (
-			str(position) +
-			". " +
-			display_name +
-			"    +" +
-			str(points) +
-			"    Total: " +
-			str(total_score)
-		)
-		
-		print(
-			">>>>> SHOW RESULTS ",
-			data.get("round", 0),
-			" | time: ",
-			Time.get_ticks_msec()
+
+		result_time.text = (
+			"Tiempo de respuesta: %.2f s"
+			% reaction_time
 		)
 
-		results_list.add_child(row)
+
+	# ========================================================
+	# CREAR RANKING
+	# ========================================================
+
+	for raw_player_data in ranking:
+
+		if typeof(raw_player_data) != TYPE_DICTIONARY:
+			continue
 
 
-	results_status.text = \
+		var player_data: Dictionary = (
+			raw_player_data
+		)
+
+
+		_create_round_ranking_row(
+			player_data
+		)
+
+
+	# ========================================================
+	# MOSTRAR
+	# ========================================================
+
+	results_status.text = (
 		"Preparando siguiente ronda..."
+	)
+
 
 	round_results.show()
 
+
+	_play_round_results_animation()
+
+
+	print(
+		">>>>> SHOW RESULTS ",
+		round_number,
+		" | time: ",
+		Time.get_ticks_msec()
+	)
+
+func _create_round_ranking_row(
+	player_data: Dictionary
+) -> void:
+
+	var position := int(
+		player_data.get(
+			"position",
+			0
+		)
+	)
+
+
+	var nickname := str(
+		player_data.get(
+			"nickname",
+			"Jugador"
+		)
+	)
+
+
+	var player_id := str(
+		player_data.get(
+			"player_id",
+			""
+		)
+	)
+
+
+	var total_score := int(
+		player_data.get(
+			"total_score",
+			0
+		)
+	)
+
+
+	var is_me := (
+		player_id ==
+		SaveGame.player_id
+	)
+
+
+	# ========================================================
+	# PANEL
+	# ========================================================
+
+	var panel := PanelContainer.new()
+
+
+	panel.custom_minimum_size.y = 48.0
+
+
+	var style := StyleBoxFlat.new()
+
+
+	if is_me:
+
+		style.bg_color = Color(
+			0.24,
+			0.25,
+			0.45,
+			1.0
+		)
+
+		style.border_color = Color(
+			0.45,
+			0.48,
+			1.0,
+			1.0
+		)
+
+		style.set_border_width_all(
+			2
+		)
+
+	else:
+
+		style.bg_color = Color(
+			0.10,
+			0.11,
+			0.18,
+			0.8
+		)
+
+
+	style.set_corner_radius_all(
+		10
+	)
+
+
+	panel.add_theme_stylebox_override(
+		"panel",
+		style
+	)
+
+
+	# ========================================================
+	# MARGEN
+	# ========================================================
+
+	var margin := MarginContainer.new()
+
+
+	margin.add_theme_constant_override(
+		"margin_left",
+		14
+	)
+
+	margin.add_theme_constant_override(
+		"margin_right",
+		14
+	)
+
+	margin.add_theme_constant_override(
+		"margin_top",
+		8
+	)
+
+	margin.add_theme_constant_override(
+		"margin_bottom",
+		8
+	)
+
+
+	panel.add_child(
+		margin
+	)
+
+
+	# ========================================================
+	# FILA
+	# ========================================================
+
+	var row := HBoxContainer.new()
+
+
+	row.add_theme_constant_override(
+		"separation",
+		12
+	)
+
+
+	margin.add_child(
+		row
+	)
+
+
+	# ========================================================
+	# POSICIÓN
+	# ========================================================
+
+	var position_label := Label.new()
+
+
+	match position:
+
+		1:
+			position_label.text = "🥇"
+
+		2:
+			position_label.text = "🥈"
+
+		3:
+			position_label.text = "🥉"
+
+		_:
+			position_label.text = (
+				"%d."
+				% position
+			)
+
+
+	position_label.custom_minimum_size.x = 35.0
+
+
+	row.add_child(
+		position_label
+	)
+
+
+	# ========================================================
+	# NOMBRE
+	# ========================================================
+
+	var name_label := Label.new()
+
+
+	if is_me:
+
+		name_label.text = (
+			nickname +
+			"  (TÚ)"
+		)
+
+	else:
+
+		name_label.text = nickname
+
+
+	name_label.size_flags_horizontal = (
+		Control.SIZE_EXPAND_FILL
+	)
+
+
+	row.add_child(
+		name_label
+	)
+
+
+	# ========================================================
+	# PUNTUACIÓN
+	# ========================================================
+
+	var score_label := Label.new()
+
+
+	score_label.text = (
+		str(total_score)
+	)
+
+
+	score_label.horizontal_alignment = (
+		HORIZONTAL_ALIGNMENT_RIGHT
+	)
+
+
+	score_label.add_theme_font_size_override(
+		"font_size",
+		18
+	)
+
+
+	row.add_child(
+		score_label
+	)
+
+
+	# ========================================================
+	# AGREGAR AL RANKING
+	# ========================================================
+
+	results_list.add_child(
+		panel
+	)
+	
 func _handle_online_answer_timeout(
 	data: Dictionary
 ) -> void:
@@ -1342,6 +1703,57 @@ func _handle_online_answer_timeout(
 		" | +0 puntos"
 	)
 
+func _play_round_results_animation() -> void:
+
+	var panel := (
+		round_results.get_node(
+			"CenterContainer/PanelContainer"
+		) as Control
+	)
+
+
+	if panel == null:
+		return
+
+
+	panel.modulate.a = 0.0
+
+	panel.scale = Vector2(
+		0.92,
+		0.92
+	)
+
+
+	panel.pivot_offset = (
+		panel.size / 2.0
+	)
+
+
+	var tween := create_tween()
+
+	tween.set_parallel(
+		true
+	)
+
+
+	tween.tween_property(
+		panel,
+		"modulate:a",
+		1.0,
+		0.2
+	)
+
+
+	tween.tween_property(
+		panel,
+		"scale",
+		Vector2.ONE,
+		0.28
+	).set_trans(
+		Tween.TRANS_BACK
+	).set_ease(
+		Tween.EASE_OUT
+	)
 
 func _handle_online_match_cancelled(
 	data: Dictionary
@@ -1388,4 +1800,28 @@ func _on_disconnect_menu_pressed() -> void:
 
 	get_tree().change_scene_to_file(
 		"res://scenes/main_menu.tscn"
+	)
+
+func _on_online_match_results(
+	data: Dictionary
+) -> void:
+
+	if not online_mode:
+		return
+
+	print(
+		"GameManager: MATCH_RESULTS recibido."
+	)
+
+	# Detener completamente la ronda local.
+	game_over = true
+	game_state = GameState.REACTION
+
+	time_remaining = 0.0
+
+	for card in options:
+		card.set_interactable(false)
+
+	get_tree().change_scene_to_file(
+		"res://scenes/online_match_results.tscn"
 	)

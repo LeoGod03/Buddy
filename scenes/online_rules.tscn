@@ -1,6 +1,41 @@
 [gd_scene format=3 uid="uid://cvgsoj6jr08n5"]
 
 [ext_resource type="Script" uid="uid://cl2im17nd10vh" path="res://scripts/online_rules.gd" id="1_4g5lp"]
+[ext_resource type="Texture2D" uid="uid://cuiek6hvmb618" path="res://assets/tuto1.png" id="2_q7mnn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jp7vt"]
+bg_color = Color(0.14509805, 0.16078432, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2901961, 0.3137255, 0.45882353, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h0w5y"]
+bg_color = Color(0.20392157, 0.21960784, 0.32156864, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wk13g"]
+bg_color = Color(0.16078432, 0.1764706, 0.2627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0a0r"]
+bg_color = Color(0.25490198, 0.2784314, 0.39607844, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_otvdf"]
+bg_color = Color(0.38431373, 0.35686275, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ykfx"]
+bg_color = Color(0.3137255, 0.28627452, 0.8392157, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dtpm5"]
+bg_color = Color(0.45882353, 0.43529412, 1, 1)
 
 [node name="OnlineRules" type="Control" unique_id=1687979571]
 layout_mode = 3
@@ -18,34 +53,70 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.5058824)
+color = Color(0.02745098, 0, 0.14117648, 0.61960787)
 
-[node name="MainContainer" type="VBoxContainer" parent="." unique_id=76779998]
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=184523052]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="MainLayout" type="VBoxContainer" parent="MainMargin" unique_id=147160001]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Header" type="VBoxContainer" parent="MainMargin/MainLayout" unique_id=1400473732]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="MainMargin/MainLayout/Header" unique_id=1174738730]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "BUDDY ONLINE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="MainMargin/MainLayout/Header" unique_id=1854821608]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Antes de empezar..."
+horizontal_alignment = 1
+
+[node name="RuleCard" type="PanelContainer" parent="MainMargin/MainLayout" unique_id=1112214912]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jp7vt")
+
+[node name="RuleMargin" type="MarginContainer" parent="MainMargin/MainLayout/RuleCard" unique_id=23094444]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="RuleLayout" type="VBoxContainer" parent="MainMargin/MainLayout/RuleCard/RuleMargin" unique_id=76779998]
+layout_mode = 2
 theme_override_constants/separation = 30
 alignment = 1
 
-[node name="TitleLabel" type="Label" parent="MainContainer" unique_id=1174738730]
-layout_mode = 2
-
-[node name="RuleImage" type="TextureRect" parent="MainContainer" unique_id=646787131]
+[node name="RuleImage" type="TextureRect" parent="MainMargin/MainLayout/RuleCard/RuleMargin/RuleLayout" unique_id=646787131]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(-1, 310)
 layout_mode = 2
+texture = ExtResource("2_q7mnn")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="RuleTitle" type="Label" parent="MainContainer" unique_id=306979484]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
-[node name="RuleDescription" type="Label" parent="MainContainer" unique_id=2084864917]
+[node name="RuleTitle" type="Label" parent="MainMargin/MainLayout/RuleCard/RuleMargin/RuleLayout" unique_id=306979484]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
@@ -53,7 +124,22 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="PageLabel" type="Label" parent="MainContainer" unique_id=1127759070]
+[node name="RuleDescription" type="Label" parent="MainMargin/MainLayout/RuleCard/RuleMargin/RuleLayout" unique_id=2084864917]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PageDots" type="HBoxContainer" parent="MainMargin/MainLayout/RuleCard/RuleMargin/RuleLayout" unique_id=2128199235]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="PageLabel" type="Label" parent="MainMargin/MainLayout/RuleCard/RuleMargin/RuleLayout" unique_id=1127759070]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
@@ -61,25 +147,50 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="Buttons" type="HBoxContainer" parent="MainContainer" unique_id=134892665]
+[node name="WaitingLabel" type="Label" parent="MainMargin/MainLayout" unique_id=761627706]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="MainMargin/MainLayout" unique_id=134892665]
 layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
 
-[node name="PreviousButton" type="Button" parent="MainContainer/Buttons" unique_id=1634971251]
+[node name="PreviousButton" type="Button" parent="MainMargin/MainLayout/Buttons" unique_id=1634971251]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_h0w5y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wk13g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_k0a0r")
 text = "ANTERIOR"
 
-[node name="SkipButton" type="Button" parent="MainContainer/Buttons" unique_id=1615905308]
+[node name="SkipButton" type="Button" parent="MainMargin/MainLayout/Buttons" unique_id=1615905308]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.8
 theme_override_font_sizes/font_size = 48
-text = "SKIP"
+theme_override_styles/normal = SubResource("StyleBoxFlat_h0w5y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wk13g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_k0a0r")
+text = "OMITIR"
 
-[node name="NextButton" type="Button" parent="MainContainer/Buttons" unique_id=160058504]
+[node name="NextButton" type="Button" parent="MainMargin/MainLayout/Buttons" unique_id=160058504]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_otvdf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_0ykfx")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dtpm5")
 text = "SIGUIENTE"

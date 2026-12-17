@@ -15,9 +15,9 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Buddy"
-config/version="1.2.0"
+config/version="1.3.2"
 run/main_scene="uid://cc0nab5ysdf6f"
-config/features=PackedStringArray("4.7", "Forward Plus")
+config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="uid://c7etbp00bl725"
 
 [autoload]
@@ -38,6 +38,10 @@ window/size/borderless=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=1
+
+[dotnet]
+
+project/assembly_name="Buddy"
 
 [internationalization]
 

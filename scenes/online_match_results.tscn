@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://cpowc4mknoibf"]
+
+[ext_resource type="Script" uid="uid://bko1rpg00jasq" path="res://scripts/online_match_results.gd" id="1_fdu4h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jp7vt"]
+bg_color = Color(0.14509805, 0.16078432, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2901961, 0.3137255, 0.45882353, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_size = 6
+
+[node name="OnlineMatchResults" type="Control" unique_id=574953286]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fdu4h")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1201111443]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02745098, 0, 0.14117648, 0.61960787)
+
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=768930737]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="MainLayout" type="VBoxContainer" parent="MainMargin" unique_id=1562203648]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Header" type="VBoxContainer" parent="MainMargin/MainLayout" unique_id=1575490273]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MainMargin/MainLayout/Header" unique_id=983035196]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "BUDDY ONLINE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="MainMargin/MainLayout/Header" unique_id=1357022887]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "RESULTADOS FINALES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultCard" type="PanelContainer" parent="MainMargin/MainLayout" unique_id=1873831878]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jp7vt")
+
+[node name="ResultMargin" type="MarginContainer" parent="MainMargin/MainLayout/ResultCard" unique_id=311655618]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 18
+
+[node name="ResultLayout" type="VBoxContainer" parent="MainMargin/MainLayout/ResultCard/ResultMargin" unique_id=1287667582]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ResultLabel" type="Label" parent="MainMargin/MainLayout/ResultCard/ResultMargin/ResultLayout" unique_id=1358965724]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "¡GANASTE!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PositionLabel" type="Label" parent="MainMargin/MainLayout/ResultCard/ResultMargin/ResultLayout" unique_id=1798514061]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="MainMargin/MainLayout/ResultCard/ResultMargin/ResultLayout" unique_id=1386348385]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RoundsLabel" type="Label" parent="MainMargin/MainLayout/ResultCard/ResultMargin/ResultLayout" unique_id=370898373]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RainkingTitle" type="Label" parent="MainMargin/MainLayout" unique_id=1004886714]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RainkingScroll" type="ScrollContainer" parent="MainMargin/MainLayout" unique_id=76059849]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RankingContainer" type="VBoxContainer" parent="MainMargin/MainLayout/RainkingScroll" unique_id=43462447]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="RematchStatusLabel" type="Label" parent="MainMargin/MainLayout" unique_id=2138326163]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="MainMargin/MainLayout" unique_id=1796502154]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="MainMargin/MainLayout/Buttons" unique_id=1071103068]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "JUGAR OTRA VEZ"
+
+[node name="MenuButton" type="Button" parent="MainMargin/MainLayout/Buttons" unique_id=139372827]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "MENÚ PRINCIPAL"

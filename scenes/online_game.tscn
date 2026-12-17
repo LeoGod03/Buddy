@@ -119,6 +119,19 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xynma"]
+bg_color = Color(0.14509805, 0.16078432, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2901961, 0.3137255, 0.45882353, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_size = 6
+
 [node name="Gameplay" type="Control" unique_id=121227515]
 layout_mode = 3
 anchors_preset = 15
@@ -561,7 +574,6 @@ vertical_alignment = 1
 
 [node name="RoundResults" type="Control" parent="." unique_id=1107504796]
 unique_name_in_owner = true
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -587,23 +599,70 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="RoundResults/CenterContainer" unique_id=1925676009]
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xynma")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="RoundResults/CenterContainer/PanelContainer" unique_id=560987568]
+[node name="ResultsMargin" type="MarginContainer" parent="RoundResults/CenterContainer/PanelContainer" unique_id=826321789]
 layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RoundResults/CenterContainer/PanelContainer/ResultsMargin" unique_id=560987568]
+layout_mode = 2
+theme_override_constants/separation = 12
 alignment = 1
 
-[node name="ResultsTitle" type="Label" parent="RoundResults/CenterContainer/PanelContainer/VBoxContainer" unique_id=1870044607]
+[node name="ResultsTitle" type="Label" parent="RoundResults/CenterContainer/PanelContainer/ResultsMargin/VBoxContainer" unique_id=1870044607]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerResult" type="VBoxContainer" parent="RoundResults/CenterContainer/PanelContainer/ResultsMargin/VBoxContainer" unique_id=1338064513]
+layout_mode = 2
+
+[node name="ResultStatus" type="Label" parent="RoundResults/CenterContainer/PanelContainer/ResultsMargin/VBoxContainer/PlayerResult" unique_id=1259588924]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultPoints" type="Label" parent="RoundResults/CenterContainer/PanelContainer/ResultsMargin/VBoxContainer/PlayerResult" unique_id=485754868]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultTime" type="Label" parent="RoundResults/CenterContainer/PanelContainer/ResultsMargin/VBoxContainer/PlayerResult" unique_id=1356005669]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="Separator" type="HSeparator" parent="RoundResults/CenterContainer/PanelContainer/ResultsMargin/VBoxContainer" unique_id=1777265087]
+layout_mode = 2
+
+[node name="RankingTitle" type="Label" parent="RoundResults/CenterContainer/PanelContainer/ResultsMargin/VBoxContainer" unique_id=1684870637]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "CLASIFICACIÓN"
+horizontal_alignment = 1
+
+[node name="ResultsList" type="VBoxContainer" parent="RoundResults/CenterContainer/PanelContainer/ResultsMargin/VBoxContainer" unique_id=1094303037]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ResultsList" type="VBoxContainer" parent="RoundResults/CenterContainer/PanelContainer/VBoxContainer" unique_id=1094303037]
+[node name="ResultsStatus" type="Label" parent="RoundResults/CenterContainer/PanelContainer/ResultsMargin/VBoxContainer" unique_id=1567780541]
 unique_name_in_owner = true
 layout_mode = 2
-
-[node name="ResultsStatus" type="Label" parent="RoundResults/CenterContainer/PanelContainer/VBoxContainer" unique_id=1567780541]
-unique_name_in_owner = true
-layout_mode = 2
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
 
 [node name="DisconnectOverlay" type="Control" parent="." unique_id=1819471525]
 unique_name_in_owner = true
@@ -643,3 +702,4 @@ layout_mode = 2
 [node name="DisconnectMenuButton" type="Button" parent="DisconnectOverlay/Panel/VBoxContainer" unique_id=1231992015]
 unique_name_in_owner = true
 layout_mode = 2
+text = "REGRESAR AL MENÚ"

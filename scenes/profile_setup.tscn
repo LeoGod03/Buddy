@@ -1,7 +1,45 @@
 [gd_scene format=3 uid="uid://ckrnsrk23yys"]
 
 [ext_resource type="Script" uid="uid://bxohqtp118enb" path="res://scripts/profile_setup.gd" id="1_nsgbj"]
-[ext_resource type="Texture2D" uid="uid://xtqiach2muv7" path="res://assets/Gemini_Generated_Image__1_-removebg-preview.png" id="2_2lg4e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jp7vt"]
+bg_color = Color(0.14509805, 0.16078432, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2901961, 0.3137255, 0.45882353, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h0w5y"]
+bg_color = Color(0.38431373, 0.35686275, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wk13g"]
+bg_color = Color(0.3137255, 0.28627452, 0.8392157, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0a0r"]
+bg_color = Color(0.45882353, 0.43529412, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cnrvh"]
+bg_color = Color(0.20392157, 0.21960784, 0.32156864, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fuhj1"]
+bg_color = Color(0.16078432, 0.1764706, 0.2627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pyiff"]
+bg_color = Color(0.25490198, 0.2784314, 0.39607844, 1)
 
 [node name="ProfileSetup" type="Control" unique_id=1037564279]
 layout_mode = 3
@@ -20,7 +58,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.09411765, 0.08235294, 0.14509805, 1)
+color = Color(0.08235294, 0.08627451, 0.14509805, 1)
 
 [node name="MainMargin" type="MarginContainer" parent="." unique_id=1882601705]
 layout_mode = 1
@@ -29,95 +67,238 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 32
+theme_override_constants/margin_left = 28
 theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 40
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
 
-[node name="Content" type="VBoxContainer" parent="MainMargin" unique_id=1996984466]
+[node name="MainLayout" type="VBoxContainer" parent="MainMargin" unique_id=500629996]
 layout_mode = 2
-theme_override_constants/separation = 28
+theme_override_constants/separation = 18
+alignment = 1
 
-[node name="Separator2" type="Control" parent="MainMargin/Content" unique_id=220184482]
-custom_minimum_size = Vector2(0, 50)
+[node name="Header" type="VBoxContainer" parent="MainMargin/MainLayout" unique_id=48680825]
 layout_mode = 2
+theme_override_constants/separation = 5
 
-[node name="Title" type="Label" parent="MainMargin/Content" unique_id=1133067633]
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "Configura tu perfil"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Subtitle" type="Label" parent="MainMargin/Content" unique_id=1846449508]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Estos datos nos ayudarán a conocer mejor cómo juegas."
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="NicknameLabel" type="Label" parent="MainMargin/Content" unique_id=1518455262]
+[node name="TitleLabel" type="Label" parent="MainMargin/MainLayout/Header" unique_id=72979808]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "NickName:"
+text = "BUDDY"
+horizontal_alignment = 1
 
-[node name="NickNameInput" type="LineEdit" parent="MainMargin/Content" unique_id=1256753083]
+[node name="SubtitleLabel" type="Label" parent="MainMargin/MainLayout/Header" unique_id=1318936654]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7254902, 0.73333335, 0.8156863, 1)
+theme_override_font_sizes/font_size = 17
+text = "CREA TU CUENTA"
+horizontal_alignment = 1
+
+[node name="AccountCard" type="PanelContainer" parent="MainMargin/MainLayout" unique_id=8443274]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_jp7vt")
+
+[node name="CardMargin" type="MarginContainer" parent="MainMargin/MainLayout/AccountCard" unique_id=1955546932]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 24
+
+[node name="CardLayout" type="VBoxContainer" parent="MainMargin/MainLayout/AccountCard/CardMargin" unique_id=220608650]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="RegisterContainer" type="VBoxContainer" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout" unique_id=1996984466]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="NicknameLabel" type="Label" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/RegisterContainer" unique_id=1518455262]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84705883, 0.8509804, 0.9098039, 1)
+theme_override_font_sizes/font_size = 32
+text = "NICKNAME:"
+
+[node name="NickNameInput" type="LineEdit" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/RegisterContainer" unique_id=1256753083]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 placeholder_text = "Escribe tu nickname"
-max_length = 16
+max_length = 20
 clear_button_enabled = true
 
-[node name="NicknameStatusLabel" type="Label" parent="MainMargin/Content" unique_id=72003482]
+[node name="PasswordLabel" type="Label" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/RegisterContainer" unique_id=1331864190]
 unique_name_in_owner = true
 layout_mode = 2
-
-[node name="AgeRangeLabel" type="Label" parent="MainMargin/Content" unique_id=466985137]
-layout_mode = 2
+theme_override_colors/font_color = Color(0.84705883, 0.8509804, 0.9098039, 1)
 theme_override_font_sizes/font_size = 32
-text = "Rango de edad"
+text = "CONTRASEÑA:"
 
-[node name="AgeRangeOption" type="OptionButton" parent="MainMargin/Content" unique_id=2018320104]
+[node name="PasswordInput" type="LineEdit" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/RegisterContainer" unique_id=1191631879]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
+placeholder_text = "Mínimo 8 caracteres"
+max_length = 128
+clear_button_enabled = true
+secret = true
 
-[node name="SexLabel" type="Label" parent="MainMargin/Content" unique_id=394562891]
+[node name="ConfirmPasswordLabel" type="Label" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/RegisterContainer" unique_id=751780589]
+unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.84705883, 0.8509804, 0.9098039, 1)
 theme_override_font_sizes/font_size = 32
-text = "Sexo:"
+text = "CONFIRMAR CONTRASEÑA:"
 
-[node name="SexOption" type="OptionButton" parent="MainMargin/Content" unique_id=689711890]
+[node name="ConfirmPasswordInput" type="LineEdit" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/RegisterContainer" unique_id=1434332726]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
+placeholder_text = "Repite tu contraseña"
+max_length = 128
+clear_button_enabled = true
+secret = true
 
-[node name="PrivacyLabel" type="Label" parent="MainMargin/Content" unique_id=1733790033]
+[node name="NicknameStatusLabel" type="Label" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/RegisterContainer" unique_id=72003482]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.52156866, 0.52156866, 1)
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="AgeLabel" type="Label" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/RegisterContainer" unique_id=466985137]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84705883, 0.8509804, 0.9098039, 1)
+theme_override_font_sizes/font_size = 32
+text = "RANGO DE EDAD:"
+
+[node name="AgeRangeOption" type="OptionButton" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/RegisterContainer" unique_id=2018320104]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+
+[node name="SexLabel" type="Label" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/RegisterContainer" unique_id=394562891]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84705883, 0.8509804, 0.9098039, 1)
+theme_override_font_sizes/font_size = 32
+text = "SEXO:"
+
+[node name="SexOption" type="OptionButton" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/RegisterContainer" unique_id=689711890]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+
+[node name="VSeparator" type="Control" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/RegisterContainer" unique_id=1096700132]
+custom_minimum_size = Vector2(-1, 60)
+layout_mode = 2
+
+[node name="ContinueButton" type="Button" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/RegisterContainer" unique_id=1567106896]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_h0w5y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wk13g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_k0a0r")
+text = "Continuar"
+
+[node name="LoginContainer" type="VBoxContainer" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout" unique_id=1667449729]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="LoginNicknameLabel" type="Label" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/LoginContainer" unique_id=733099437]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "NICKNAME:"
+
+[node name="LoginNicknameInput" type="LineEdit" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/LoginContainer" unique_id=1253253476]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+placeholder_text = "Tu nickname"
+max_length = 20
+
+[node name="LoginPasswordLabel" type="Label" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/LoginContainer" unique_id=488665733]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "CONTRASEÑA:"
+
+[node name="LoginPasswordInput" type="LineEdit" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/LoginContainer" unique_id=1365898498]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+placeholder_text = "Tu contraseña"
+max_length = 128
+secret = true
+
+[node name="LoginStatusLabel" type="Label" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/LoginContainer" unique_id=1284956588]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.52156866, 0.52156866, 1)
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="LoginButton" type="Button" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout/LoginContainer" unique_id=1433980481]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_h0w5y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wk13g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_k0a0r")
+text = "INICIAR SESIÓN"
+
+[node name="Separator" type="HSeparator" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout" unique_id=544354419]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
+[node name="ModeQuestionLabel" type="Label" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout" unique_id=150081732]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7254902, 0.73333335, 0.8156863, 1)
+theme_override_font_sizes/font_size = 28
+text = "¿Ya tienes una cuenta?"
+horizontal_alignment = 1
+
+[node name="ModeButton" type="Button" parent="MainMargin/MainLayout/AccountCard/CardMargin/CardLayout" unique_id=1677790604]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_cnrvh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fuhj1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pyiff")
+text = "INICIAR SESIÓN"
+
+[node name="PrivacyLabel" type="Label" parent="MainMargin/MainLayout" unique_id=1925876568]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.52156866, 0.53333336, 0.62352943, 1)
 theme_override_font_sizes/font_size = 28
 text = "Tus datos se usarán para analizar patrones de juego y mejorar Buddy."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ContinueButton" type="Button" parent="MainMargin/Content" unique_id=1567106896]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 58)
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Continuar"
-
-[node name="Separator" type="Control" parent="MainMargin/Content" unique_id=1491868284]
-custom_minimum_size = Vector2(0, 120)
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="MainMargin/Content" unique_id=1900338648]
-custom_maximum_size = Vector2(-1, 200)
-layout_mode = 2
-texture = ExtResource("2_2lg4e")
-stretch_mode = 3
-
 [node name="RegisterRequest" type="HTTPRequest" parent="." unique_id=1852795058]
+
+[node name="LoginRequest" type="HTTPRequest" parent="." unique_id=1402227308]

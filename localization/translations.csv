@@ -170,3 +170,40 @@ buddy.summary.color.none,• Todavía no detecto un patrón con los colores.,•
 buddy.summary.general.beginning,• Apenas estamos empezando a conocernos.,• We're just starting to get to know each other.
 buddy.summary.general.learning,• Empiezo a reconocer algunos patrones.,• I'm starting to recognize some patterns.
 buddy.summary.general.familiar,• Cada vez entiendo mejor cómo piensas.,• I'm understanding how you think better and better.
+
+buddy.setup.password, Contraseña, Password
+buddy.setup.password_placeholder, Mínimo 8 caracteres, Minimum 8 characters
+buddy.setup.confirm_password, Confirmar contraseña, Confirm password
+buddy.setup.confirm_password_placeholder, Ingresa la contraseña nuevamente, Enter the password again
+buddy.setup.age, Rango de edad, Age range
+buddy.setup.sex, Sexo, Sex
+buddy.setup.age.instructions, Selecciona tu rango de edad, Select your age range
+buddy.setup.sex.instructions, Selecciona tu sexo, Select your sex
+buddy.setup.sex_male, Masculino, Male
+buddy.setup.sex_female, Femenino, Female
+buddy.setup.sex_other, Otro, Other
+buddy.setup.subtitle, CREA TU CUENTA, CREATE YOUR ACCOUNT
+buddy.setup.subtitle2, INICIA SESIÓN, LOG IN
+buddy.setup.mode, Iniciar sesion, Log in
+buddy.setup.mode2, Crear cuenta, Create account
+buddy.setup.question, ¿Ya tienes una cuenta?, Do you already have an account?
+buddy.setup.question2, ¿No tienes una cuenta?, Don't have an account?
+buddy.setup.button, Continuar, Continue
+buddy.setup.button2, Iniciar sesión, Log in
+buddy.setup.privacy, Tus datos se usarán para analizar patrones de juego y mejorar Buddy., Your data will be used to analyze gameplay patterns and improve Buddy.
+
+
+buddy.setup.error.nickname_empty, El nombre de usuario no puede estar vacío., The username cannot be empty.
+buddy.setup.error.nickname_length, El nombre de usuario debe tener al menos 3 caracteres., The username must be at least 3 characters long.
+buddy.setup.error.nickname_long, El nombre de usuario no puede tener más de 20 caracteres., The username cannot be longer than 20 characters.
+
+buddy.setup.error.password_empty, La contraseña no puede estar vacía., The password cannot be empty.
+buddy.setup.error.password_length, La contraseña debe tener al menos 8 caracteres., The password must be at least 8 characters long.
+buddy.setup.error.password_long, La contraseña no puede tener más de 128 caracteres., The password cannot be longer than 128 characters.
+buddy.setup.error.password_match, Las contraseñas no coinciden., The passwords do not match
+
+
+
+
+buddy.login.password_placeholder, Ingresa tu contraseña, Enter your password
+buddy.login.nickname_placeholder, Ingresa tu nombre de usuario, Enter your username

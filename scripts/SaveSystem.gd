@@ -19,22 +19,32 @@ var sound_enabled := true
 var last_buddy_analysis: String = ""
 var last_buddy_analysis_keys: Array[String] = []
 
+
+var session_token: String = ""
+var session_expires_at: String = ""
+
 func save_game() -> void:
 
 	var data := {
 		"best_score": best_score,
 		"best_streak": best_streak,
 		"games_played": games_played,
+		"language": language,
+
 		"music_enabled": music_enabled,
 		"sound_enabled": sound_enabled,
+
 		"last_buddy_analysis": last_buddy_analysis,
 		"last_buddy_analysis_keys": last_buddy_analysis_keys,
-		"language": language,
-		"profile_configured": profile_configured,
+
+		"player_id": player_id,
 		"player_nickname": player_nickname,
 		"player_age_range": player_age_range,
 		"player_sex": player_sex,
-		"player_id": player_id,
+		"profile_configured": profile_configured,
+
+		"session_token": session_token,
+		"session_expires_at": session_expires_at
 	}
 
 	var file := FileAccess.open(
@@ -131,8 +141,21 @@ func load_game() -> void:
 		"")
 		
 	player_id = data.get(
-	"player_id",
-	""
+		"player_id",
+		""
+	)
+	session_token = str(
+		data.get(
+			"session_token",
+			""
+		)
+	)
+
+	session_expires_at = str(
+		data.get(
+			"session_expires_at",
+			""
+		)
 	)
 
 	if player_id.is_empty():

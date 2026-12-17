@@ -2,6 +2,47 @@
 
 [ext_resource type="Script" uid="uid://dl2j83cffg2yo" path="res://scripts/online_lobby.gd" id="1_vr1fq"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vr1fq"]
+bg_color = Color(0.14509805, 0.16078432, 0.25882354, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2901961, 0.3137255, 0.45882353, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_77x2q"]
+bg_color = Color(0.09019608, 0.101960786, 0.16862746, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3v6nw"]
+bg_color = Color(0.26666668, 0.8392157, 0.41960785, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f6crq"]
+bg_color = Color(0.09019608, 0.101960786, 0.16862746, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m3hfg"]
+bg_color = Color(0.42352942, 0.4862745, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hvgd3"]
+bg_color = Color(0.20392157, 0.21960784, 0.32156864, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7e5jh"]
+bg_color = Color(0.16078432, 0.1764706, 0.2627451, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j3bg4"]
+bg_color = Color(0.25490198, 0.2784314, 0.39607844, 1)
+
 [node name="OnlineLobby" type="Control" unique_id=198208422]
 layout_mode = 3
 anchors_preset = 15
@@ -18,19 +59,31 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.36862746)
+color = Color(0.02745098, 0, 0.14117648, 0.61960787)
 
-[node name="MainContainer" type="VBoxContainer" parent="." unique_id=1488112934]
+[node name="MainMargin" type="MarginContainer" parent="." unique_id=1866789686]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 24
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="MainLayout" type="VBoxContainer" parent="MainMargin" unique_id=429635027]
+layout_mode = 2
+theme_override_constants/separation = 20
 alignment = 1
 
-[node name="TitleLabel" type="Label" parent="MainContainer" unique_id=441139332]
+[node name="Header" type="VBoxContainer" parent="MainMargin/MainLayout" unique_id=1219746781]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="MainMargin/MainLayout/Header" unique_id=441139332]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
@@ -38,15 +91,33 @@ text = "BUSCANDO JUGADORES....."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PlayersLabel" type="Label" parent="MainContainer" unique_id=1913691236]
+[node name="SubtitleLabel" type="Label" parent="MainMargin/MainLayout/Header" unique_id=598477278]
 unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.56078434)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "1 / 10 jugadores"
+theme_override_font_sizes/font_size = 24
+text = "Encuentra jugadores y compite"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StatusLabel" type="Label" parent="MainContainer" unique_id=129455774]
+[node name="MatchCard" type="PanelContainer" parent="MainMargin/MainLayout" unique_id=974500564]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vr1fq")
+
+[node name="MatchMargin" type="MarginContainer" parent="MainMargin/MainLayout/MatchCard" unique_id=1801155189]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="MatchLayout" type="VBoxContainer" parent="MainMargin/MainLayout/MatchCard" unique_id=1488112934]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="MainMargin/MainLayout/MatchCard/MatchLayout" unique_id=129455774]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
@@ -54,17 +125,47 @@ text = "Esperando jugadores..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CancelButton" type="Button" parent="MainContainer" unique_id=1574523840]
+[node name="PlayersLabel" type="Label" parent="MainMargin/MainLayout/MatchCard/MatchLayout" unique_id=1913691236]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "1 / 10 jugadores"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayersBar" type="ProgressBar" parent="MainMargin/MainLayout/MatchCard/MatchLayout" unique_id=121750808]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_77x2q")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3v6nw")
+show_percentage = false
+
+[node name="MatchProgress" type="ProgressBar" parent="MainMargin/MainLayout/MatchCard/MatchLayout" unique_id=567996152]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_f6crq")
+theme_override_styles/fill = SubResource("StyleBoxFlat_m3hfg")
+
+[node name="TimeLabel" type="Label" parent="MainMargin/MainLayout/MatchCard/MatchLayout" unique_id=1794210805]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="TipLabel" type="Label" parent="MainMargin/MainLayout" unique_id=800432398]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="CancelButton" type="Button" parent="MainMargin/MainLayout" unique_id=1574523840]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxFlat_hvgd3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7e5jh")
+theme_override_styles/hover = SubResource("StyleBoxFlat_j3bg4")
 text = "CANCELAR"
-
-[node name="MatchProgress" type="ProgressBar" parent="." unique_id=567996152]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 50)
-layout_mode = 0
-offset_left = 217.0
-offset_top = 958.0
-offset_right = 499.0
-offset_bottom = 1008.0

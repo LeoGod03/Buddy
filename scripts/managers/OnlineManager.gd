@@ -5,7 +5,9 @@ signal connected
 signal disconnected
 signal server_message(data: Dictionary)
 signal online_round_started(data: Dictionary)
-
+signal match_results_received(data: Dictionary)
+signal rematch_status_received(data: Dictionary)
+signal rematch_started(data: Dictionary)
 
 const SERVER_URL := \
 	"wss://buddy-training-api.leo-0303102001.workers.dev/online"
@@ -20,7 +22,7 @@ var connection_type: String = "matchmaker"
 
 var socket: WebSocketPeer
 var is_connected: bool = false
-
+var last_match_results: Dictionary = {}
 
 func connect_to_server() -> void:
 	if is_connected:
@@ -64,12 +66,10 @@ func _process(_delta: float) -> void:
 				)
 
 				if connection_type == "match":
-
 					send_message({
 						"type": "JOIN_MATCH",
-						"player_id": SaveGame.player_id
+						"session_token": SaveGame.session_token
 					})
-
 				else:
 					connected.emit()
 
@@ -165,6 +165,42 @@ func _read_messages() -> void:
 					"OnlineManager: respuesta rechazada: ",
 					data.get("reason", "")
 				)
+			"MATCH_RESULTS":
+				print(
+					"OnlineManager: resultados finales recibidos"
+				)
+
+				last_match_results = data.duplicate(true)
+
+				print(
+					"Ranking final: ",
+					last_match_results.get(
+						"ranking",
+						[]
+					)
+				)
+
+				match_results_received.emit(
+					last_match_results)
+					
+			"REMATCH_STATUS":
+
+				print(
+					"OnlineManager: REMATCH_STATUS | ",
+					data.get("ready_count", 0),
+					"/",
+					data.get("required_count", 0)
+				)
+
+				rematch_status_received.emit(data)
+				
+			"REMATCH_START":
+
+				print(
+					"OnlineManager: REMATCH_START recibido."
+				)
+
+				rematch_started.emit(data)
 
 		server_message.emit(data)
 
@@ -192,23 +228,15 @@ func disconnect_from_server() -> void:
 	socket.close()
 
 func _join_queue() -> void:
-	if SaveGame.player_id.is_empty():
+	if SaveGame.session_token.is_empty():
 		print(
-			"OnlineManager: No existe player_id."
+			"OnlineManager: No existe una sesión válida."
 		)
 		return
-
-	if SaveGame.player_nickname.is_empty():
-		print(
-			"OnlineManager: No existe nickname."
-		)
-		return
-
 
 	send_message({
 		"type": "JOIN_QUEUE",
-		"player_id": SaveGame.player_id,
-		"nickname": SaveGame.player_nickname
+		"session_token": SaveGame.session_token
 	})
 
 func _handle_match_found(data: Dictionary) -> void:
@@ -337,4 +365,24 @@ func send_answer(
 		round_number,
 		" | opción: ",
 		selected_index
+	)
+
+func request_rematch() -> void:
+
+	if socket == null:
+		push_warning(
+			"OnlineManager: no hay conexión para solicitar revancha."
+		)
+		return
+
+	var message := {
+		"type": "REMATCH_READY"
+	}
+
+	socket.send_text(
+		JSON.stringify(message)
+	)
+
+	print(
+		"OnlineManager: REMATCH_READY enviado."
 	)
